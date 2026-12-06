@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RajTravelBox – Explore More. Travel Smarter.</title>
+    <meta
+      name="description"
+      content="Discover destinations, plan smarter trips, calculate travel costs, check live weather and currency rates with 100 international travel tools on RajTravelBox."
+    />
+    <meta property="og:title" content="RajTravelBox – Explore More. Travel Smarter." />
+    <meta
+      property="og:description"
+      content="Discover destinations, plan smarter trips, calculate travel costs, check live weather and currency rates with 100 international travel tools on RajTravelBox."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RajTravelBox" />
+    <meta property="og:url" content="https://rajtravelbox.online/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RajTravelBox – Explore More. Travel Smarter." />
+    <meta
+      name="twitter:description"
+      content="100 international travel calculators, live currency & weather utilities, flight & packing planners on RajTravelBox."
+    />
+    <link rel="canonical" href="https://rajtravelbox.online/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rtb-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "RajTravelBox",
+        "alternateName": "RajTravelBox by RajToolBox Network",
+        "url": "https://rajtravelbox.online",
+        "description": "International travel tools platform offering 100 travel calculators, currency converters, flight utilities, packing planners, and destination tools.",
+        "founder": {
+          "@type": "Person",
+          "name": "Raj Singh Sengar"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://rajtravelbox.online/all-tools?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#F5FAFC] text-[#172C3A] dark:bg-[#0B1924] dark:text-[#ECF4F8] antialiased selection:bg-[#14A3A8]/25 selection:text-[#0B7285] dark:selection:text-[#5EEAD4]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

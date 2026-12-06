@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ocean-700: #085A69;
+  --color-ocean-600: #0B7285;
+  --color-ocean-500: #14A3A8;
+  --color-ocean-400: #29C2C6;
+  --color-sunset-500: #F28C45;
+  --color-sunset-600: #DC742D;
+  --color-sunlight-400: #F5C96A;
+  --color-canvas-light: #F5FAFC;
+  --color-canvas-dark: #0B1924;
+  --color-card-dark: #132B39;
+  --color-ink-main: #172C3A;
+  --color-ink-muted: #72828E;
+  --color-border-light: #E3EDF1;
+  --color-border-dark: #1E3E50;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+}
+
+.font-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

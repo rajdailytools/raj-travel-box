@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="rtb-bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B7285" />
+      <stop offset="100%" stop-color="#14A3A8" />
+    </linearGradient>
+    <linearGradient id="rtb-accent" x1="36" y1="12" x2="54" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5C96A" />
+      <stop offset="100%" stop-color="#F28C45" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#rtb-bg)" />
+  <circle cx="30" cy="34" r="17" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity="0.92" />
+  <ellipse cx="30" cy="34" rx="8.5" ry="17" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.65" />
+  <path d="M13.5 34H46.5" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.65" />
+  <path d="M16 25.5C21 27.5 39 27.5 44 25.5" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.55" />
+  <path d="M16 42.5C21 40.5 39 40.5 44 42.5" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.55" />
+  <path d="M44 12C39.5 12 36 15.5 36 20C36 25.6 44 33 44 33C44 33 52 25.6 52 20C52 15.5 48.5 12 44 12Z" fill="url(#rtb-accent)" stroke="#FFFFFF" stroke-width="2" />
+  <circle cx="44" cy="20" r="3" fill="#0B1924" />
+  <path d="M14 21C20 14 29 12 36 14" stroke="#F5C96A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.5 3" />
+</svg>

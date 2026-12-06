@@ -1,0 +1,6 @@
+{
+  "name": "RajTravelBox",
+  "description": "Explore More. Travel Smarter. International travel tools, trip calculators, live currency, weather, flight, packing, and destination utilities by Raj Singh Sengar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
