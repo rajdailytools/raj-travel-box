@@ -26,14 +26,12 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 h-16 border-b border-[#E3EDF1] dark:border-[#1E3E50] bg-white/90 dark:bg-[#0B1924]/92 backdrop-blur-md">
       <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        <Link to="/" className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14A3A8] rounded-xl">
-          <BrandLogo variant="full" className="hidden sm:inline-flex" />
-          <span className="inline-flex sm:hidden items-center gap-2">
-            <BrandLogo variant="compact" />
-            <span className="text-base font-extrabold tracking-tight text-[#172C3A] dark:text-white">
-              Raj<span className="text-[#0B7285] dark:text-[#29C2C6]">Travel</span>Box
-            </span>
-          </span>
+        <Link
+          to="/"
+          aria-label="RajTravelBox Home"
+          className="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14A3A8] rounded-xl shrink-0"
+        >
+          <BrandLogo variant="full" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Primary Navigation">

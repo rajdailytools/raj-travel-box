@@ -20,6 +20,13 @@ import { fetchLatestExchangeRates, LiveRatesResponse } from '../services/travelA
 import { formatMoney, formatTimeInZone } from '../utils/travelMath';
 import { ResilientImage, ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
+import {
+  AdsterraBanner300x250,
+  AdsterraMobileBanner320x50,
+  AdsterraNativeBanner,
+  AdsterraSidebar160x600,
+  AdsterraSmartlink,
+} from '../components/AdsterraAds';
 import { useSeo } from '../hooks/useSeo';
 import { useRecentTools } from '../hooks/useRecentTools';
 
@@ -215,6 +222,12 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* MOBILE 320x50 & CONTENT 300x250 ADSTERRA PLACEMENT BELOW INTRODUCTION */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <AdsterraMobileBanner320x50 />
+        <AdsterraBanner300x250 />
+      </div>
+
       {/* SECTION 3: GLOBAL TRAVEL TOOLS SEARCH */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-6 sm:p-8 shadow-sm">
@@ -303,68 +316,76 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 4: POPULAR TRAVEL TOOLS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
-              Popular Travel Tools
-            </h2>
-            <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
-              Most-used international calculators, live currency tools, and itinerary planners.
-            </p>
-          </div>
-          <Link to="/all-tools" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B7285] dark:text-[#29C2C6] hover:underline whitespace-nowrap">
-            Explore all {ALL_TOOLS.length} tools <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {popularTools.slice(0, 8).map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} />
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 5: EXPLORE TOOLS BY CATEGORY */}
-      <section id="categories" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
-            Explore Tools by Category
-          </h2>
-          <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
-            10 structured travel utility domains built to scale systematically from 100 initial tools to future expansions.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {TOOL_CATEGORIES.map((cat) => (
-            <Link
-              key={cat.id}
-              to={`/all-tools?category=${cat.id}`}
-              className="group rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-5 hover:border-[#14A3A8] dark:hover:border-[#29C2C6] transition-all flex flex-col justify-between"
-            >
+      {/* SECTIONS 4 & 5 WITH DESKTOP-ONLY 160x600 ADSTERRA SIDEBAR */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:flex xl:items-start xl:gap-8">
+        <div className="flex-1 min-w-0 space-y-20 sm:space-y-24">
+          {/* SECTION 4: POPULAR TRAVEL TOOLS */}
+          <section>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-[#0B7285]/10 dark:bg-[#14A3A8]/15 text-[#0B7285] dark:text-[#5EEAD4] flex items-center justify-center group-hover:bg-[#0B7285] group-hover:text-white transition-colors">
-                    <ToolIcon name={cat.icon} className="w-5 h-5" />
-                  </div>
-                  <span className="font-num text-xs font-semibold text-[#72828E]">{cat.toolCount} tools</span>
-                </div>
-                <h3 className="mt-4 text-sm font-bold text-[#172C3A] dark:text-white group-hover:text-[#0B7285] dark:group-hover:text-[#5EEAD4]">
-                  {cat.name}
-                </h3>
-                <p className="mt-1.5 text-xs text-[#72828E] dark:text-[#9AB0BE] leading-relaxed">
-                  {cat.description}
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
+                  Popular Travel Tools
+                </h2>
+                <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
+                  Most-used international calculators, live currency tools, and itinerary planners.
                 </p>
               </div>
-              <div className="mt-4 text-xs font-semibold text-[#0B7285] dark:text-[#29C2C6] inline-flex items-center gap-1">
-                Browse Category {cat.code} <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </Link>
-          ))}
+              <Link to="/all-tools" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B7285] dark:text-[#29C2C6] hover:underline whitespace-nowrap">
+                Explore all {ALL_TOOLS.length} tools <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {popularTools.slice(0, 8).map((tool) => (
+                <ToolCard key={tool.slug} tool={tool} />
+              ))}
+            </div>
+          </section>
+
+          {/* SECTION 5: EXPLORE TOOLS BY CATEGORY */}
+          <section id="categories">
+            <div className="mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
+                Explore Tools by Category
+              </h2>
+              <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
+                10 structured travel utility domains built to scale systematically from 100 initial tools to future expansions.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {TOOL_CATEGORIES.map((cat) => (
+                <Link
+                  key={cat.id}
+                  to={`/all-tools?category=${cat.id}`}
+                  className="group rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-4 sm:p-5 hover:border-[#14A3A8] dark:hover:border-[#29C2C6] transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-xl bg-[#0B7285]/10 dark:bg-[#14A3A8]/15 text-[#0B7285] dark:text-[#5EEAD4] flex items-center justify-center group-hover:bg-[#0B7285] group-hover:text-white transition-colors">
+                        <ToolIcon name={cat.icon} className="w-5 h-5" />
+                      </div>
+                      <span className="font-num text-xs font-semibold text-[#72828E]">{cat.toolCount} tools</span>
+                    </div>
+                    <h3 className="mt-4 text-sm font-bold text-[#172C3A] dark:text-white group-hover:text-[#0B7285] dark:group-hover:text-[#5EEAD4]">
+                      {cat.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-[#72828E] dark:text-[#9AB0BE] leading-relaxed">
+                      {cat.description}
+                    </p>
+                  </div>
+                  <div className="mt-4 text-xs font-semibold text-[#0B7285] dark:text-[#29C2C6] inline-flex items-center gap-1">
+                    Browse Category {cat.code} <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
+
+        {/* Desktop-Only 160x600 Sidebar Banner */}
+        <AdsterraSidebar160x600 className="sticky top-24" />
+      </div>
 
       {/* SECTION 6: TRAVEL CALCULATOR SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -717,6 +738,12 @@ export function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* ADSTERRA NATIVE BANNER & OPTIONAL SMARTLINK BETWEEN TRAVEL GUIDES AND FAQ */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <AdsterraNativeBanner />
+        <AdsterraSmartlink />
+      </div>
 
       {/* SECTION 14: FREQUENTLY ASKED QUESTIONS */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

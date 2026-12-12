@@ -6,6 +6,12 @@ import { getRelatedTools, getToolBySlug } from '../data/toolsRegistry';
 import { ToolIcon } from '../components/ToolIcon';
 import { ToolCard } from '../components/ToolCard';
 import { ToolWorkspaceRouter } from '../tools/ToolWorkspaceRouter';
+import {
+  AdsterraBanner300x250,
+  AdsterraMobileBanner320x50,
+  AdsterraSidebar160x600,
+  AdsterraSmartlink,
+} from '../components/AdsterraAds';
 import { useSeo } from '../hooks/useSeo';
 import { useRecentTools } from '../hooks/useRecentTools';
 import { NotFoundPage } from './NotFoundPage';
@@ -63,42 +69,47 @@ export function ToolDetailPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
-      {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#72828E] dark:text-[#9AB0BE]">
-        <Link to="/" className="hover:text-[#0B7285] dark:hover:text-[#5EEAD4]">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <Link to="/all-tools" className="hover:text-[#0B7285] dark:hover:text-[#5EEAD4]">All Tools</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <Link to={`/all-tools?category=${category.id}`} className="hover:text-[#0B7285] dark:hover:text-[#5EEAD4]">
-          {category.name}
-        </Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-[#172C3A] dark:text-white font-medium">{tool.name}</span>
-      </nav>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="xl:flex xl:items-start xl:gap-8">
+        <div className="flex-1 min-w-0 max-w-5xl mx-auto xl:mx-0 space-y-10">
+          {/* Breadcrumb Navigation */}
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#72828E] dark:text-[#9AB0BE]">
+            <Link to="/" className="hover:text-[#0B7285] dark:hover:text-[#5EEAD4]">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <Link to="/all-tools" className="hover:text-[#0B7285] dark:hover:text-[#5EEAD4]">All Tools</Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <Link to={`/all-tools?category=${category.id}`} className="hover:text-[#0B7285] dark:hover:text-[#5EEAD4]">
+              {category.name}
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <span className="text-[#172C3A] dark:text-white font-medium">{tool.name}</span>
+          </nav>
 
-      {/* Tool Header */}
-      <header className="flex items-start gap-4">
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#0B7285] to-[#14A3A8] text-white flex items-center justify-center shrink-0 shadow-sm">
-          <ToolIcon name={tool.icon} className="w-6 h-6 sm:w-7 sm:h-7" />
-        </div>
-        <div className="space-y-1.5">
-          <div className="text-xs font-medium text-[#72828E] dark:text-[#8EA5B4]">
-            Category {category.code} · {category.name} · Tool #{String(tool.id).padStart(2, '0')}
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#172C3A] dark:text-white">
-            {tool.name}
-          </h1>
-          <p className="text-sm sm:text-base text-[#72828E] dark:text-[#9AB0BE] leading-relaxed max-w-3xl">
-            {tool.intro}
-          </p>
-        </div>
-      </header>
+          {/* Tool Header */}
+          <header className="flex items-start gap-4">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#0B7285] to-[#14A3A8] text-white flex items-center justify-center shrink-0 shadow-sm">
+              <ToolIcon name={tool.icon} className="w-6 h-6 sm:w-7 sm:h-7" />
+            </div>
+            <div className="space-y-1.5">
+              <div className="text-xs font-medium text-[#72828E] dark:text-[#8EA5B4]">
+                Category {category.code} · {category.name} · Tool #{String(tool.id).padStart(2, '0')}
+              </div>
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#172C3A] dark:text-white">
+                {tool.name}
+              </h1>
+              <p className="text-sm sm:text-base text-[#72828E] dark:text-[#9AB0BE] leading-relaxed max-w-3xl">
+                {tool.intro}
+              </p>
+            </div>
+          </header>
 
-      {/* Interactive Tool Workspace */}
-      <section className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-5 sm:p-8 shadow-sm">
-        <ToolWorkspaceRouter tool={tool} />
-      </section>
+          {/* Mobile-Only 320x50 Banner below Tool Introduction */}
+          <AdsterraMobileBanner320x50 />
+
+          {/* Interactive Tool Workspace */}
+          <section className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-5 sm:p-8 shadow-sm">
+            <ToolWorkspaceRouter tool={tool} />
+          </section>
 
       {/* Formula & Example Section */}
       {(tool.formula || tool.example) && (
@@ -147,6 +158,9 @@ export function ToolDetailPage() {
         </div>
       </section>
 
+      {/* 300x250 Content Banner between Guide and FAQs */}
+      <AdsterraBanner300x250 />
+
       {/* FAQs */}
       <section className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-6 space-y-4">
         <h2 className="text-lg font-bold text-[#172C3A] dark:text-white">Frequently Asked Questions</h2>
@@ -174,6 +188,14 @@ export function ToolDetailPage() {
           ))}
         </div>
       </section>
+
+      {/* Optional Labeled Sponsored Partner Link */}
+      <AdsterraSmartlink />
+        </div>
+
+        {/* Desktop-Only 160x600 Sidebar Banner */}
+        <AdsterraSidebar160x600 className="sticky top-24" />
+      </div>
     </div>
   );
 }

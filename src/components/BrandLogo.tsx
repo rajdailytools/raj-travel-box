@@ -7,7 +7,7 @@ interface BrandLogoProps {
 
 export function BrandLogo({ variant = 'full', className = '' }: BrandLogoProps) {
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none whitespace-nowrap shrink-0 ${className}`}>
+    <span className={`inline-flex items-center gap-2 sm:gap-2.5 select-none whitespace-nowrap shrink-0 ${className}`}>
       <svg
         width={variant === 'compact' ? 34 : 36}
         height={variant === 'compact' ? 34 : 36}
@@ -15,7 +15,7 @@ export function BrandLogo({ variant = 'full', className = '' }: BrandLogoProps) 
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="w-8 h-8 sm:w-9 sm:h-9 shrink-0"
       >
         <defs>
           <linearGradient id="rtb-logo-ocean" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
@@ -55,7 +55,7 @@ export function BrandLogo({ variant = 'full', className = '' }: BrandLogoProps) 
       </svg>
 
       {variant === 'full' && (
-        <span className="text-[19px] font-extrabold tracking-tight leading-none">
+        <span className="text-base sm:text-[19px] font-extrabold tracking-tight leading-none">
           <span className="text-[#172C3A] dark:text-white">Raj</span>
           <span className="bg-gradient-to-r from-[#0B7285] to-[#14A3A8] dark:from-[#29C2C6] dark:to-[#5EEAD4] bg-clip-text text-transparent">
             Travel
