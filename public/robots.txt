@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /saved
 
 Sitemap: https://rajtravelbox.online/sitemap.xml

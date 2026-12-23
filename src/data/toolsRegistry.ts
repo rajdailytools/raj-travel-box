@@ -838,6 +838,47 @@ const RAW_TOOLS: RawToolSeed[] = [
     formula: 'Remaining = Target Departure Timestamp − Current Local Timestamp',
     example: 'Live ticking countdown to your next international flight with automatic passport and check-in milestones.',
   },
+  // Additional Specialized Hotel, Transport & Expense Tools (101–105)
+  {
+    id: 101, slug: 'hotel-price-per-night-calculator', name: 'Hotel Price Per Night Calculator', category: 'travel-calculators', icon: 'Building2',
+    shortDesc: 'Compute the true all-in price per night from a total hotel bill including taxes and fees.',
+    intro: 'Divide a lump-sum hotel or vacation rental quote across nights, rooms, and guests to compare nightly value accurately.',
+    keywords: ['hotel price per night', 'nightly rate', 'accommodation rate', 'hotel comparison'],
+    formula: 'All-In Nightly Rate = (Total Checkout Bill + Extra Fees) ÷ (Nights × Rooms)',
+    example: '$940 total for 5 nights (plus $60 cleaning fee) = $200.00/night effective.',
+  },
+  {
+    id: 102, slug: 'room-sharing-cost-calculator', name: 'Room Sharing Cost Calculator', category: 'travel-calculators', icon: 'Users',
+    shortDesc: 'Split hotel, villa, or suite bookings fairly across guests with custom night stays.',
+    intro: 'Divide shared accommodation bills equally or proportionally by the number of nights each guest actually stays.',
+    keywords: ['room sharing', 'split hotel cost', 'hotel roommate', 'villa split'],
+    formula: 'Guest Share = Total Room Cost × (Guest Nights ÷ Sum of All Guest Nights)',
+    example: 'A $1,200 4-night suite shared by Guest A (4 nights) and Guest B (2 nights): A pays $800, B pays $400.',
+  },
+  {
+    id: 103, slug: 'hotel-stay-budget-calculator', name: 'Hotel Stay Budget Calculator', category: 'travel-calculators', icon: 'Wallet',
+    shortDesc: 'Find the maximum nightly room rate you can afford from your total lodging budget.',
+    intro: 'Work backwards from your total accommodation cap, tax rate, and nightly fees to see your real searchable nightly rate ceiling.',
+    keywords: ['hotel budget', 'max nightly rate', 'accommodation planner', 'lodging budget'],
+    formula: 'Max Base Rate = ((Total Lodging Budget ÷ (Nights × Rooms)) − Nightly Fees) ÷ (1 + Tax %)',
+    example: '$1,000 budget for 5 nights with 12% tax and $10/night city fee allows up to $169.64/night base rate.',
+  },
+  {
+    id: 104, slug: 'public-transport-budget-calculator', name: 'Public Transport Budget Calculator', category: 'travel-calculators', icon: 'Navigation',
+    shortDesc: 'Compare pay-per-ride metro/bus fares against unlimited day or weekly transit passes.',
+    intro: 'Enter expected daily rides, single-ticket price, airport transfers, and pass costs to pick the cheapest city transit option.',
+    keywords: ['public transport', 'metro pass', 'bus budget', 'transit calculator', 'train pass'],
+    formula: 'Pay-Per-Ride Total = (Daily Rides × Days × Fare) + Airport Transfers',
+    example: '4 rides/day for 5 days at $2.80 ($56) vs. a $38 5-day pass saves $18 on city transit.',
+  },
+  {
+    id: 105, slug: 'travel-expense-tracker', name: 'Travel Expense Tracker', category: 'travel-calculators', icon: 'Receipt', isPopular: true,
+    shortDesc: 'Log trip expenses locally by category, track budget remaining, and export your ledger.',
+    intro: 'Record flights, hotels, meals, local transit, and shopping directly in your browser (saved to localStorage) with live totals and text export.',
+    keywords: ['expense tracker', 'travel log', 'trip spending', 'budget tracker', 'ledger'],
+    formula: 'Remaining Budget = Trip Budget Target − Σ (Recorded Expense Items)',
+    example: 'Log daily meals, transit, and tickets locally to monitor exact spend vs. your trip budget target.',
+  },
 ];
 
 function buildHowToUse(seed: RawToolSeed): string[] {

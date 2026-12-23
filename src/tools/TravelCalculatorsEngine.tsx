@@ -58,6 +58,16 @@ export function TravelCalculatorsEngine({ slug }: Props) {
       return <MultiStopDistanceTool />;
     case 'travel-tip-calculator':
       return <TravelTipTool />;
+    case 'hotel-price-per-night-calculator':
+      return <HotelPricePerNightTool />;
+    case 'room-sharing-cost-calculator':
+      return <RoomSharingCostTool />;
+    case 'hotel-stay-budget-calculator':
+      return <HotelStayBudgetTool />;
+    case 'public-transport-budget-calculator':
+      return <PublicTransportBudgetTool />;
+    case 'travel-expense-tracker':
+      return <TravelExpenseTrackerTool />;
     default:
       return <TripBudgetTool isDetailed />;
   }
@@ -998,6 +1008,376 @@ function TravelTipTool() {
       </div>
 
       <ToolActionBar onReset={() => { setRegion('US'); setBill(120); setTipPct(18); setDiners(3); }} copyText={summary} downloadFilename="travel-tip.txt" downloadContent={summary} />
+    </div>
+  );
+}
+
+function HotelPricePerNightTool() {
+  const [currency, setCurrency] = useState('USD');
+  const [totalBill, setTotalBill] = useState(940);
+  const [extraFees, setExtraFees] = useState(60);
+  const [nights, setNights] = useState(5);
+  const [rooms, setRooms] = useState(1);
+  const [guests, setGuests] = useState(2);
+
+  const safeNights = Math.max(1, nights);
+  const safeRooms = Math.max(1, rooms);
+  const safeGuests = Math.max(1, guests);
+  const grandTotal = Math.max(0, totalBill) + Math.max(0, extraFees);
+  const perNight = grandTotal / (safeNights * safeRooms);
+  const perGuestPerNight = perNight / safeGuests;
+
+  const summary = `Hotel Price Per Night (${currency})\nTotal Bill: ${formatMoney(grandTotal, currency)}\nAll-In Per Room/Night: ${formatMoney(perNight, currency)}\nPer Guest/Night: ${formatMoney(perGuestPerNight, currency)}`;
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <FieldLabel>Currency</FieldLabel>
+          <select value={currency} onChange={(e) => setCurrency(e.target.value)} className={INPUT_CLASS}>
+            {SUPPORTED_CURRENCIES.slice(0, 12).map((c) => <option key={c.code} value={c.code}>{c.code} – {c.name}</option>)}
+          </select>
+        </div>
+        <div><FieldLabel>Total Quoted Stay Bill</FieldLabel><input type="number" min={0} value={totalBill} onChange={(e) => setTotalBill(Math.max(0, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Extra Cleaning / City Fees</FieldLabel><input type="number" min={0} value={extraFees} onChange={(e) => setExtraFees(Math.max(0, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Total Nights</FieldLabel><input type="number" min={1} value={nights} onChange={(e) => setNights(Math.max(1, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Rooms Booked</FieldLabel><input type="number" min={1} value={rooms} onChange={(e) => setRooms(Math.max(1, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Total Guests</FieldLabel><input type="number" min={1} value={guests} onChange={(e) => setGuests(Math.max(1, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+      </div>
+
+      <MetricGrid
+        metrics={[
+          { label: 'All-In Price Per Night', value: formatMoney(perNight, currency), sublabel: `Across ${safeRooms} room(s) × ${safeNights} nights`, emphasis: true },
+          { label: 'Cost Per Guest / Night', value: formatMoney(perGuestPerNight, currency), sublabel: `Shared by ${safeGuests} guest(s)` },
+          { label: 'Total Checkout Amount', value: formatMoney(grandTotal, currency), sublabel: `Includes ${formatMoney(extraFees, currency)} extra fees` },
+        ]}
+      />
+
+      <ToolActionBar onReset={() => { setTotalBill(940); setExtraFees(60); setNights(5); setRooms(1); setGuests(2); }} copyText={summary} downloadFilename="hotel-price-per-night.txt" downloadContent={summary} />
+    </div>
+  );
+}
+
+function RoomSharingCostTool() {
+  const [currency, setCurrency] = useState('USD');
+  const [roomTotal, setRoomTotal] = useState(1200);
+  const [guests, setGuests] = useState([
+    { id: '1', name: 'Guest 1', nights: 4 },
+    { id: '2', name: 'Guest 2', nights: 4 },
+    { id: '3', name: 'Guest 3', nights: 2 },
+  ]);
+
+  const totalGuestNights = guests.reduce((acc, g) => acc + Math.max(0, g.nights), 0);
+  const breakdown = guests.map((g) => {
+    const share = totalGuestNights > 0 ? (Math.max(0, roomTotal) * Math.max(0, g.nights)) / totalGuestNights : 0;
+    return { ...g, share };
+  });
+
+  const summary = [
+    `Room Sharing Split (${currency}) – Total: ${formatMoney(roomTotal, currency)}`,
+    ...breakdown.map((b) => `- ${b.name} (${b.nights} nights): ${formatMoney(b.share, currency)}`),
+  ].join('\n');
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <FieldLabel>Currency</FieldLabel>
+          <select value={currency} onChange={(e) => setCurrency(e.target.value)} className={INPUT_CLASS}>
+            {SUPPORTED_CURRENCIES.slice(0, 12).map((c) => <option key={c.code} value={c.code}>{c.code} – {c.name}</option>)}
+          </select>
+        </div>
+        <div><FieldLabel>Total Room / Villa Cost</FieldLabel><input type="number" min={0} value={roomTotal} onChange={(e) => setRoomTotal(Math.max(0, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div className="flex items-end">
+          <button
+            type="button"
+            onClick={() => setGuests((prev) => [...prev, { id: String(Date.now()), name: `Guest ${prev.length + 1}`, nights: 2 }])}
+            className="w-full h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-semibold cursor-pointer"
+          >
+            <Plus className="w-4 h-4" /> Add Guest
+          </button>
+        </div>
+      </div>
+
+      <div className="space-y-2.5">
+        {breakdown.map((g) => (
+          <div key={g.id} className="grid grid-cols-12 gap-2 sm:gap-3 items-center">
+            <input
+              type="text"
+              value={g.name}
+              onChange={(e) => setGuests((prev) => prev.map((x) => x.id === g.id ? { ...x, name: e.target.value } : x))}
+              className={`${INPUT_CLASS} col-span-5`}
+            />
+            <input
+              type="number"
+              min={1}
+              value={g.nights}
+              onChange={(e) => setGuests((prev) => prev.map((x) => x.id === g.id ? { ...x, nights: Math.max(0, Number(e.target.value)) } : x))}
+              aria-label={`${g.name} nights`}
+              className={`${INPUT_CLASS} col-span-3 font-num`}
+            />
+            <div className="col-span-3 text-right font-num text-sm font-bold text-[#0284C7] dark:text-[#67E8F9] truncate">
+              {formatMoney(g.share, currency)}
+            </div>
+            <button
+              type="button"
+              disabled={guests.length <= 2}
+              onClick={() => setGuests((prev) => prev.filter((x) => x.id !== g.id))}
+              aria-label="Remove guest"
+              className="col-span-1 h-10 flex items-center justify-center rounded-xl border border-[#BAE6FD] dark:border-[#1B4263] text-[#486581] hover:text-red-500 disabled:opacity-40 cursor-pointer"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <MetricGrid
+        metrics={[
+          { label: 'Total Room Cost', value: formatMoney(roomTotal, currency), emphasis: true },
+          { label: 'Total Guest-Nights', value: String(totalGuestNights), sublabel: `${guests.length} guests` },
+          { label: 'Cost Per Guest-Night', value: formatMoney(totalGuestNights > 0 ? roomTotal / totalGuestNights : 0, currency) },
+        ]}
+      />
+
+      <ToolActionBar onReset={() => { setRoomTotal(1200); setGuests([{ id: '1', name: 'Guest 1', nights: 4 }, { id: '2', name: 'Guest 2', nights: 4 }, { id: '3', name: 'Guest 3', nights: 2 }]); }} copyText={summary} downloadFilename="room-sharing-cost.txt" downloadContent={summary} />
+    </div>
+  );
+}
+
+function HotelStayBudgetTool() {
+  const [currency, setCurrency] = useState('USD');
+  const [totalBudget, setTotalBudget] = useState(1000);
+  const [nights, setNights] = useState(5);
+  const [rooms, setRooms] = useState(1);
+  const [taxPct, setTaxPct] = useState(12);
+  const [feePerNight, setFeePerNight] = useState(10);
+
+  const safeSlots = Math.max(1, nights) * Math.max(1, rooms);
+  const allInPerNight = Math.max(0, totalBudget) / safeSlots;
+  const maxBaseRate = Math.max(0, (allInPerNight - Math.max(0, feePerNight)) / (1 + Math.max(0, taxPct) / 100));
+
+  const summary = `Hotel Stay Budget (${currency})\nTotal Lodging Budget: ${formatMoney(totalBudget, currency)}\nMax All-In / Room / Night: ${formatMoney(allInPerNight, currency)}\nMax Base Listed Rate (before ${taxPct}% tax & ${formatMoney(feePerNight, currency)} fee): ${formatMoney(maxBaseRate, currency)}`;
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <FieldLabel>Currency</FieldLabel>
+          <select value={currency} onChange={(e) => setCurrency(e.target.value)} className={INPUT_CLASS}>
+            {SUPPORTED_CURRENCIES.slice(0, 12).map((c) => <option key={c.code} value={c.code}>{c.code} – {c.name}</option>)}
+          </select>
+        </div>
+        <div><FieldLabel>Total Lodging Budget Cap</FieldLabel><input type="number" min={0} value={totalBudget} onChange={(e) => setTotalBudget(Math.max(0, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Nights</FieldLabel><input type="number" min={1} value={nights} onChange={(e) => setNights(Math.max(1, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Rooms Needed</FieldLabel><input type="number" min={1} value={rooms} onChange={(e) => setRooms(Math.max(1, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Expected Hotel Tax / VAT (%)</FieldLabel><input type="number" min={0} max={50} step="0.5" value={taxPct} onChange={(e) => setTaxPct(Math.max(0, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>City / Resort Fee per Night</FieldLabel><input type="number" min={0} value={feePerNight} onChange={(e) => setFeePerNight(Math.max(0, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+      </div>
+
+      <MetricGrid
+        metrics={[
+          { label: 'Max Base Room Rate / Night', value: formatMoney(maxBaseRate, currency), sublabel: 'Before taxes & nightly fees', emphasis: true },
+          { label: 'All-In Budget / Room / Night', value: formatMoney(allInPerNight, currency), sublabel: `${nights} nights × ${rooms} room(s)` },
+          { label: 'Est. Taxes & Fees Reserve', value: formatMoney(Math.max(0, totalBudget - maxBaseRate * safeSlots), currency) },
+        ]}
+      />
+
+      <ToolActionBar onReset={() => { setTotalBudget(1000); setNights(5); setRooms(1); setTaxPct(12); setFeePerNight(10); }} copyText={summary} downloadFilename="hotel-stay-budget.txt" downloadContent={summary} />
+    </div>
+  );
+}
+
+function PublicTransportBudgetTool() {
+  const [currency, setCurrency] = useState('USD');
+  const [days, setDays] = useState(5);
+  const [ridesPerDay, setRidesPerDay] = useState(4);
+  const [singleFare, setSingleFare] = useState(2.8);
+  const [passPrice, setPassPrice] = useState(38);
+  const [airportTransfer, setAirportTransfer] = useState(18);
+  const [travellers, setTravellers] = useState(1);
+
+  const payPerRide = Math.max(1, days) * Math.max(0, ridesPerDay) * Math.max(0, singleFare) * Math.max(1, travellers);
+  const passTotal = Math.max(0, passPrice) * Math.max(1, travellers);
+  const transfersTotal = Math.max(0, airportTransfer) * Math.max(1, travellers);
+  const bestOption = passTotal < payPerRide ? 'Transit Pass' : 'Pay-Per-Ride';
+  const savings = Math.abs(payPerRide - passTotal);
+  const recommendedTotal = Math.min(payPerRide, passTotal) + transfersTotal;
+
+  const summary = `Public Transport Budget (${currency})\nPay-Per-Ride: ${formatMoney(payPerRide, currency)}\nUnlimited Pass: ${formatMoney(passTotal, currency)}\nAirport Transfers: ${formatMoney(transfersTotal, currency)}\nBest Option: ${bestOption} (saves ${formatMoney(savings, currency)})\nRecommended Total: ${formatMoney(recommendedTotal, currency)}`;
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <FieldLabel>Currency</FieldLabel>
+          <select value={currency} onChange={(e) => setCurrency(e.target.value)} className={INPUT_CLASS}>
+            {SUPPORTED_CURRENCIES.slice(0, 12).map((c) => <option key={c.code} value={c.code}>{c.code} – {c.name}</option>)}
+          </select>
+        </div>
+        <div><FieldLabel>Days in City</FieldLabel><input type="number" min={1} value={days} onChange={(e) => setDays(Math.max(1, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Avg Rides per Day</FieldLabel><input type="number" min={0} value={ridesPerDay} onChange={(e) => setRidesPerDay(Math.max(0, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Single Ticket Fare</FieldLabel><input type="number" min={0} step="0.1" value={singleFare} onChange={(e) => setSingleFare(Math.max(0, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Multi-Day Pass Price (per person)</FieldLabel><input type="number" min={0} value={passPrice} onChange={(e) => setPassPrice(Math.max(0, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Round-Trip Airport Rail/Bus</FieldLabel><input type="number" min={0} value={airportTransfer} onChange={(e) => setAirportTransfer(Math.max(0, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+        <div><FieldLabel>Travellers</FieldLabel><input type="number" min={1} value={travellers} onChange={(e) => setTravellers(Math.max(1, Number(e.target.value)))} className={INPUT_CLASS} /></div>
+      </div>
+
+      <MetricGrid
+        metrics={[
+          { label: 'Recommended Option', value: bestOption, sublabel: `Saves ${formatMoney(savings, currency)}`, emphasis: true },
+          { label: 'Pay-Per-Ride Total', value: formatMoney(payPerRide + transfersTotal, currency), sublabel: `Includes ${formatMoney(transfersTotal, currency)} airport transfer` },
+          { label: 'Pass Option Total', value: formatMoney(passTotal + transfersTotal, currency), sublabel: `Includes ${formatMoney(transfersTotal, currency)} airport transfer` },
+        ]}
+      />
+
+      <ToolActionBar onReset={() => { setDays(5); setRidesPerDay(4); setSingleFare(2.8); setPassPrice(38); setAirportTransfer(18); setTravellers(1); }} copyText={summary} downloadFilename="public-transport-budget.txt" downloadContent={summary} />
+    </div>
+  );
+}
+
+interface ExpenseEntry {
+  id: string;
+  title: string;
+  category: string;
+  amount: number;
+  date: string;
+}
+
+const EXPENSE_STORAGE_KEY = 'rtb-expense-tracker-v1';
+
+function TravelExpenseTrackerTool() {
+  const [currency, setCurrency] = useState('USD');
+  const [budgetTarget, setBudgetTarget] = useState(2000);
+  const [items, setItems] = useState<ExpenseEntry[]>(() => {
+    try {
+      const saved = localStorage.getItem(EXPENSE_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return [
+      { id: 'seed-1', title: 'Airport Express Train', category: 'Transport', amount: 24, date: new Date().toISOString().slice(0, 10) },
+      { id: 'seed-2', title: 'Welcome Dinner', category: 'Food', amount: 58, date: new Date().toISOString().slice(0, 10) },
+    ];
+  });
+  const [title, setTitle] = useState('');
+  const [category, setCategory] = useState('Food');
+  const [amount, setAmount] = useState('');
+
+  const persist = (next: ExpenseEntry[]) => {
+    setItems(next);
+    try {
+      localStorage.setItem(EXPENSE_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const addItem = () => {
+    const val = Number(amount);
+    if (!title.trim() || !Number.isFinite(val) || val <= 0) return;
+    const next: ExpenseEntry[] = [
+      { id: String(Date.now()), title: title.trim(), category, amount: val, date: new Date().toISOString().slice(0, 10) },
+      ...items,
+    ];
+    persist(next);
+    setTitle('');
+    setAmount('');
+  };
+
+  const totalSpent = items.reduce((acc, x) => acc + Math.max(0, x.amount), 0);
+  const remaining = budgetTarget - totalSpent;
+
+  const summary = [
+    `RajTravelBox Travel Expense Tracker (${currency})`,
+    `Budget Target: ${formatMoney(budgetTarget, currency)} | Spent: ${formatMoney(totalSpent, currency)} | Remaining: ${formatMoney(remaining, currency)}`,
+    '',
+    ...items.map((i) => `- [${i.date}] ${i.category}: ${i.title} — ${formatMoney(i.amount, currency)}`),
+  ].join('\n');
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <FieldLabel>Currency</FieldLabel>
+          <select value={currency} onChange={(e) => setCurrency(e.target.value)} className={INPUT_CLASS}>
+            {SUPPORTED_CURRENCIES.slice(0, 12).map((c) => <option key={c.code} value={c.code}>{c.code} – {c.name}</option>)}
+          </select>
+        </div>
+        <div>
+          <FieldLabel>Trip Budget Target</FieldLabel>
+          <input type="number" min={0} value={budgetTarget} onChange={(e) => setBudgetTarget(Math.max(0, Number(e.target.value)))} className={INPUT_CLASS} />
+        </div>
+        <div className="sm:col-span-2 flex items-end text-xs text-[#486581] dark:text-[#9FC5E0] pb-2">
+          Entries are stored locally in your browser (localStorage) — never uploaded to a server.
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end rounded-2xl border border-[#BAE6FD] dark:border-[#1B4263] bg-[#F0FAFF] dark:bg-[#071929] p-4">
+        <div className="sm:col-span-5">
+          <FieldLabel>Expense Description</FieldLabel>
+          <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g., Museum ticket, Metro card" className={INPUT_CLASS} />
+        </div>
+        <div className="sm:col-span-3">
+          <FieldLabel>Category</FieldLabel>
+          <select value={category} onChange={(e) => setCategory(e.target.value)} className={INPUT_CLASS}>
+            {['Flights', 'Hotel', 'Food', 'Transport', 'Activities', 'Shopping', 'Other'].map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </div>
+        <div className="sm:col-span-2">
+          <FieldLabel>Amount</FieldLabel>
+          <input type="number" min={0} step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" className={`${INPUT_CLASS} font-num`} />
+        </div>
+        <div className="sm:col-span-2">
+          <button
+            type="button"
+            onClick={addItem}
+            className="w-full h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-semibold cursor-pointer"
+          >
+            <Plus className="w-4 h-4" /> Add
+          </button>
+        </div>
+      </div>
+
+      <MetricGrid
+        metrics={[
+          { label: 'Total Recorded Spend', value: formatMoney(totalSpent, currency), sublabel: `${items.length} item(s)`, emphasis: true },
+          { label: remaining >= 0 ? 'Budget Remaining' : 'Over Budget By', value: formatMoney(Math.abs(remaining), currency), sublabel: `Target ${formatMoney(budgetTarget, currency)}` },
+          { label: 'Average Expense', value: formatMoney(items.length > 0 ? totalSpent / items.length : 0, currency) },
+        ]}
+      />
+
+      <div className="rounded-xl border border-[#BAE6FD] dark:border-[#1B4263] divide-y divide-[#BAE6FD]/60 dark:divide-[#1B4263] overflow-hidden">
+        {items.length === 0 ? (
+          <p className="p-6 text-center text-sm text-[#486581] dark:text-[#9FC5E0]">No expenses recorded yet. Add your first trip expense above.</p>
+        ) : (
+          items.map((item) => (
+            <div key={item.id} className="px-4 py-3 flex items-center justify-between gap-3 bg-white dark:bg-[#0F2940]">
+              <div className="min-w-0">
+                <div className="text-sm font-semibold text-[#102A43] dark:text-white truncate">{item.title}</div>
+                <div className="text-xs text-[#486581] dark:text-[#9FC5E0]">{item.category} · {item.date}</div>
+              </div>
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="font-num text-sm font-bold text-[#0284C7] dark:text-[#67E8F9]">{formatMoney(item.amount, currency)}</span>
+                <button
+                  type="button"
+                  aria-label={`Delete ${item.title}`}
+                  onClick={() => persist(items.filter((x) => x.id !== item.id))}
+                  className="p-1.5 rounded-lg text-[#486581] hover:text-red-500 cursor-pointer"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      <ToolActionBar onReset={() => persist([])} copyText={summary} downloadFilename="travel-expenses.txt" downloadContent={summary} />
     </div>
   );
 }

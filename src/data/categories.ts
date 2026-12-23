@@ -29,8 +29,8 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     shortName: 'Calculators',
     description: 'Trip budgets, daily expenses, hotel math, group cost splits, savings targets, and tipping.',
     icon: 'Calculator',
-    accentHex: '#0B7285',
-    toolCount: 15,
+    accentHex: '#0284C7',
+    toolCount: 20,
   },
   {
     id: 'currency-money',

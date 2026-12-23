@@ -1,758 +1,518 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ChevronDown,
-  Clock,
-  Compass,
   Globe,
+  Headphones,
+  Luggage,
   MapPin,
   Search,
   ShieldCheck,
-  Sliders,
-  Sparkles,
+  SlidersHorizontal,
+  Users,
+  X,
 } from 'lucide-react';
-import { TOOL_CATEGORIES } from '../data/categories';
-import { ALL_TOOLS, getPopularTools, getToolBySlug, searchTools } from '../data/toolsRegistry';
-import { FEATURED_DESTINATIONS, HERO_IMAGES, TRAVEL_GUIDES } from '../data/destinationsAndGuides';
+import { ALL_TOOLS, getPopularTools } from '../data/toolsRegistry';
+import {
+  DISPLAY_CATEGORIES,
+  FEATURED_COUNTRIES,
+  getToolType,
+  QUICK_CATEGORY_PILLS,
+} from '../data/displayCategories';
 import { COUNTRIES_DATA } from '../data/countriesData';
-import { fetchLatestExchangeRates, LiveRatesResponse } from '../services/travelApis';
-import { formatMoney, formatTimeInZone } from '../utils/travelMath';
-import { ResilientImage, ToolCard } from '../components/ToolCard';
+import { HeroScene } from '../components/HeroScene';
+import { CircularCategoryCarousel } from '../components/CircularCategoryCarousel';
+import { CircularToolCard } from '../components/CircularCards';
 import { ToolIcon } from '../components/ToolIcon';
 import {
   AdsterraBanner300x250,
   AdsterraMobileBanner320x50,
   AdsterraNativeBanner,
-  AdsterraSidebar160x600,
   AdsterraSmartlink,
 } from '../components/AdsterraAds';
 import { useSeo } from '../hooks/useSeo';
-import { useRecentTools } from '../hooks/useRecentTools';
 
 const HOME_FAQS = [
   {
-    q: 'Are all 100 travel tools on RajTravelBox free to use?',
-    a: 'Yes. Every calculator, currency converter, weather checker, packing planner, and document utility on RajTravelBox is free to use directly in your browser without registration.',
+    q: 'Are all travel tools on RajTravelBox free to use?',
+    a: `Yes. All ${ALL_TOOLS.length} calculators, converters, checklists, and planning utilities run directly in your browser for free without registration.`,
   },
   {
-    q: 'Where do live currency rates and weather forecasts come from?',
-    a: 'Live exchange rates are sourced from the Frankfurter API (European Central Bank daily reference rates), live destination weather and solar data come from Open-Meteo, and country facts combine REST Countries with verified official government portals.',
+    q: 'Are exchange rates and weather forecasts live?',
+    a: 'Yes where supported: live exchange rates come from the Frankfurter API (European Central Bank daily reference rates), and live weather/solar data come from Open-Meteo. All budget, fuel, hotel, and date calculators compute instantly from your own inputs with zero invented prices.',
   },
   {
-    q: 'Does RajTravelBox give official visa approval or legal immigration advice?',
-    a: 'No. For visas, passports, and border entry rules, RajTravelBox provides calculation utilities (such as validity and 90/180 stay math) and links directly to official government ministries and immigration portals so you always verify rules at the source.',
+    q: 'How do Saved Tools and Remember Country work?',
+    a: 'Both features store your preferences strictly in your browser localStorage. Saving a tool pins it to the Saved page, and remembering a country highlights your preferred format without ever forcing a redirect.',
   },
   {
-    q: 'Is my personal trip itinerary or budget data uploaded to a server?',
-    a: 'No. Your budgets, packing lists, travel notes, and document expiry reminders are processed locally in your browser (and optionally saved in your browser localStorage).',
+    q: 'Does RajTravelBox provide official visa approvals or live booking availability?',
+    a: 'No. We provide travel math utilities (such as passport validity dates and 90/180 stay calculations) and direct links to official government visa portals so you always verify rules at the source.',
   },
   {
-    q: 'Who founded RajTravelBox?',
-    a: 'RajTravelBox is founded by Raj Singh Sengar as part of the RajToolBox Network, built with a scalable architecture designed to expand systematically over time.',
+    q: 'Who operates RajTravelBox?',
+    a: 'RajTravelBox (https://rajtravelbox.online) is founded by Raj Singh Sengar as part of the RajToolBox Network.',
   },
 ];
 
+type SortOption = 'relevant' | 'recent' | 'alpha';
+
 export function HomePage() {
   useSeo({
-    title: 'RajTravelBox – Explore More. Travel Smarter.',
+    title: 'RajTravelBox – Smart Travel Tools Platform',
     description:
-      'Discover destinations, plan smarter trips, calculate travel costs, check live currency & weather, and use 100 international travel tools on RajTravelBox.',
+      'Plan, calculate and manage your travel with 105 useful travel tools, calculators, currency converters, country guides, and planners — all in one place.',
     canonicalPath: '/',
   });
 
-  const { recentSlugs } = useRecentTools();
-  const recentTools = useMemo(
-    () => recentSlugs.map((s) => getToolBySlug(s)).filter((t): t is NonNullable<typeof t> => Boolean(t)),
-    [recentSlugs]
-  );
-
-  // Section 3: Global Travel Tools Search
+  // Search & Advanced Multi-Filter State
   const [searchQuery, setSearchQuery] = useState('');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedCountry, setSelectedCountry] = useState<string>('all');
+  const [selectedType, setSelectedType] = useState<string>('all');
+  const [selectedPurpose, setSelectedPurpose] = useState<string>('all');
+  const [sortBy, setSortBy] = useState<SortOption>('relevant');
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' ||
+    selectedCategory !== 'all' ||
+    selectedCountry !== 'all' ||
+    selectedType !== 'all' ||
+    selectedPurpose !== 'all';
+
+  const clearAllFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('all');
+    setSelectedCountry('all');
+    setSelectedType('all');
+    setSelectedPurpose('all');
+    setSortBy('relevant');
+  };
+
   const searchResults = useMemo(() => {
-    if (!searchQuery.trim()) return [];
-    return searchTools(searchQuery).slice(0, 6);
-  }, [searchQuery]);
+    if (!hasActiveFilters && sortBy === 'relevant') return [];
+    const q = searchQuery.trim().toLowerCase();
 
-  // Section 4: Popular Tools
-  const popularTools = useMemo(() => getPopularTools(), []);
+    const activeDisplayCat =
+      selectedCategory !== 'all'
+        ? DISPLAY_CATEGORIES.find((c) => c.slug === selectedCategory)
+        : undefined;
+    const purposeSlugs =
+      selectedPurpose !== 'all'
+        ? new Set(
+            DISPLAY_CATEGORIES.filter((c) => c.purpose === selectedPurpose).flatMap(
+              (c) => c.toolSlugs
+            )
+          )
+        : null;
+    const countryConfig =
+      selectedCountry !== 'all'
+        ? FEATURED_COUNTRIES.find((c) => c.slug === selectedCountry)
+        : undefined;
 
-  // Section 6: Quick Interactive Travel Calculator Widget
-  const [quickDays, setQuickDays] = useState(7);
-  const [quickTravellers, setQuickTravellers] = useState(2);
-  const [quickDaily, setQuickDaily] = useState(145);
-  const [quickFlights, setQuickFlights] = useState(950);
-  const quickTotal = quickFlights + quickDays * quickTravellers * quickDaily;
+    const list = ALL_TOOLS.filter((tool) => {
+      if (activeDisplayCat && !activeDisplayCat.toolSlugs.includes(tool.slug)) return false;
+      if (purposeSlugs && !purposeSlugs.has(tool.slug)) return false;
+      if (selectedType !== 'all' && getToolType(tool) !== selectedType) return false;
+      if (countryConfig && !countryConfig.recommendedSlugs.includes(tool.slug)) return false;
 
-  // Section 9: Live Currency & World Clock Preview
-  const [fxAmount, setFxAmount] = useState(500);
-  const [fxFrom, setFxFrom] = useState('USD');
-  const [fxTo, setFxTo] = useState('EUR');
-  const [fxData, setFxData] = useState<LiveRatesResponse | null>(null);
-  const [clockNow, setClockNow] = useState(() => new Date());
-
-  useEffect(() => {
-    let active = true;
-    fetchLatestExchangeRates(fxFrom).then((res) => {
-      if (active) setFxData(res);
+      if (!q) return true;
+      return (
+        tool.name.toLowerCase().includes(q) ||
+        tool.shortDesc.toLowerCase().includes(q) ||
+        tool.category.toLowerCase().includes(q) ||
+        tool.slug.toLowerCase().includes(q) ||
+        tool.keywords.some((k) => k.toLowerCase().includes(q)) ||
+        (countryConfig && countryConfig.label.toLowerCase().includes(q))
+      );
     });
-    return () => { active = false; };
-  }, [fxFrom]);
 
-  useEffect(() => {
-    const id = setInterval(() => setClockNow(new Date()), 1000);
-    return () => clearInterval(id);
+    if (sortBy === 'alpha') {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    if (sortBy === 'recent') {
+      return [...list].sort((a, b) => b.id - a.id);
+    }
+    return list;
+  }, [hasActiveFilters, searchQuery, selectedCategory, selectedCountry, selectedType, selectedPurpose, sortBy]);
+
+  const featuredTools = useMemo(() => {
+    const popular = getPopularTools();
+    return popular.slice(0, 10);
   }, []);
 
-  const fxRate = fxData?.rates[fxTo] ?? (fxFrom === fxTo ? 1 : 0);
-
-  // Section 14: FAQ Accordion
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="space-y-20 sm:space-y-24 pb-8">
-      {/* SECTION 2: HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-[#E3EDF1] dark:border-[#1E3E50] bg-gradient-to-b from-white via-[#F5FAFC] to-[#F5FAFC] dark:from-[#0B1924] dark:via-[#0D202E] dark:to-[#0B1924]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Copy Column */}
-            <div className="lg:col-span-6 space-y-6">
-              <p className="text-sm font-semibold text-[#0B7285] dark:text-[#29C2C6] tracking-wide">
-                RajTravelBox · Explore More. Travel Smarter.
-              </p>
+    <div className="space-y-8 sm:space-y-10 pb-8">
+      {/* 1. PREMIUM 3D ANIMATED HERO SECTION */}
+      <HeroScene />
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#172C3A] dark:text-white leading-[1.08]">
-                Your Journey Begins Here.
-              </h1>
-
-              <p className="text-base sm:text-lg text-[#72828E] dark:text-[#A5BBC8] leading-relaxed max-w-xl">
-                Discover destinations, plan smarter trips, calculate travel costs and explore powerful travel tools — all in one place.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  to="/all-tools"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0B7285] to-[#14A3A8] hover:from-[#085A69] hover:to-[#0B7285] text-white text-sm font-semibold shadow-sm transition-all whitespace-nowrap"
-                >
-                  Explore All Travel Tools
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/tools/travel-budget-calculator"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] hover:border-[#14A3A8] text-[#172C3A] dark:text-white text-sm font-semibold transition-colors whitespace-nowrap"
-                >
-                  Start Planning Your Trip
-                </Link>
-              </div>
-
-              <div className="pt-4 border-t border-[#E3EDF1] dark:border-[#1E3E50] grid grid-cols-3 gap-4 max-w-lg">
-                <div>
-                  <div className="font-num text-2xl font-bold text-[#0B7285] dark:text-[#5EEAD4]">100</div>
-                  <div className="text-xs text-[#72828E] dark:text-[#8EA5B4] mt-0.5">Working Travel Tools</div>
-                </div>
-                <div>
-                  <div className="font-num text-2xl font-bold text-[#172C3A] dark:text-white">10</div>
-                  <div className="text-xs text-[#72828E] dark:text-[#8EA5B4] mt-0.5">Core Categories</div>
-                </div>
-                <div>
-                  <div className="font-num text-2xl font-bold text-[#F28C45]">Live</div>
-                  <div className="text-xs text-[#72828E] dark:text-[#8EA5B4] mt-0.5">ECB FX &amp; Weather APIs</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right 3-Photo Editorial Collage */}
-            <div className="lg:col-span-6">
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-                {/* Visual 1: Tropical Coastline (Primary Wide Visual) */}
-                <div className="sm:col-span-12 relative rounded-2xl overflow-hidden border border-[#E3EDF1] dark:border-[#1E3E50] shadow-md aspect-[16/9]">
-                  <ResilientImage
-                    src={HERO_IMAGES.coastline.src}
-                    alt={HERO_IMAGES.coastline.alt}
-                    fallbackTitle={HERO_IMAGES.coastline.caption}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1924]/75 via-[#0B1924]/15 to-transparent" />
-                  <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
-                    <div>
-                      <div className="text-xs font-medium text-[#F5C96A]">{HERO_IMAGES.coastline.label}</div>
-                      <div className="text-sm sm:text-base font-bold text-white">{HERO_IMAGES.coastline.caption}</div>
-                    </div>
-                    <div className="hidden sm:block rounded-xl bg-white/92 dark:bg-[#0B1924]/90 backdrop-blur px-3 py-2 text-right">
-                      <div className="text-[10px] font-semibold text-[#72828E] dark:text-[#9AB0BE]">Live ECB Reference</div>
-                      <div className="font-num text-xs font-bold text-[#0B7285] dark:text-[#5EEAD4]">
-                        1 USD = {fxRate > 0 ? fxRate.toFixed(3) : '—'} EUR
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Visual 2: European City Skyline */}
-                <div className="sm:col-span-6 relative rounded-2xl overflow-hidden border border-[#E3EDF1] dark:border-[#1E3E50] shadow-sm aspect-[4/3]">
-                  <ResilientImage
-                    src={HERO_IMAGES.europeanCity.src}
-                    alt={HERO_IMAGES.europeanCity.alt}
-                    fallbackTitle={HERO_IMAGES.europeanCity.caption}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1924]/75 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3.5 right-3.5">
-                    <div className="text-[11px] font-medium text-[#5EEAD4]">{HERO_IMAGES.europeanCity.label}</div>
-                    <div className="text-xs sm:text-sm font-bold text-white">{HERO_IMAGES.europeanCity.caption}</div>
-                  </div>
-                </div>
-
-                {/* Visual 3: Travel Planning Workspace */}
-                <div className="sm:col-span-6 relative rounded-2xl overflow-hidden border border-[#E3EDF1] dark:border-[#1E3E50] shadow-sm aspect-[4/3]">
-                  <ResilientImage
-                    src={HERO_IMAGES.planningWorkspace.src}
-                    alt={HERO_IMAGES.planningWorkspace.alt}
-                    fallbackTitle={HERO_IMAGES.planningWorkspace.caption}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1924]/75 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3.5 right-3.5">
-                    <div className="text-[11px] font-medium text-[#F5C96A]">{HERO_IMAGES.planningWorkspace.label}</div>
-                    <div className="text-xs sm:text-sm font-bold text-white">{HERO_IMAGES.planningWorkspace.caption}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+      {/* 2. QUICK CATEGORY BUTTONS (horizontally scrollable) */}
+      <section aria-label="Quick Travel Categories" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-2 sm:-mt-3">
+        <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1">
+          {QUICK_CATEGORY_PILLS.map((pill) => (
+            <Link
+              key={pill.label}
+              to={pill.to}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#0F2940] border-2 border-[#BAE6FD] dark:border-[#1B4263] hover:border-[#0284C7] dark:hover:border-[#67E8F9] text-[#102A43] dark:text-white text-xs sm:text-sm font-bold shadow-[0_6px_16px_-8px_rgba(2,132,199,0.4)] hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0"
+            >
+              <ToolIcon name={pill.icon} className={`w-4 h-4 ${pill.color} dark:text-[#67E8F9] shrink-0`} />
+              <span>{pill.label}</span>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* MOBILE 320x50 & CONTENT 300x250 ADSTERRA PLACEMENT BELOW INTRODUCTION */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <AdsterraMobileBanner320x50 />
-        <AdsterraBanner300x250 />
-      </div>
-
-      {/* SECTION 3: GLOBAL TRAVEL TOOLS SEARCH */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-6 sm:p-8 shadow-sm">
-          <div className="text-center max-w-2xl mx-auto mb-6">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
-              Search 100 Travel Tools Instantly
-            </h2>
-            <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-2">
-              Type a destination need — budget, currency, flight duration, Schengen 90/180, luggage size, jet lag, or weather.
-            </p>
-          </div>
-
-          <div className="relative max-w-2xl mx-auto">
-            <Search className="w-5 h-5 text-[#0B7285] dark:text-[#29C2C6] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+      {/* 3. GLOBAL SEARCH & ADVANCED FILTER BAR */}
+      <section aria-label="Search travel tools" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+        <div className="flex items-center gap-2.5">
+          <div className="relative flex-1 min-w-0">
+            <Search className="w-5 h-5 text-[#102A43] dark:text-[#67E8F9] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search tools (e.g., Travel Budget, Currency Converter, Packing List, Passport Expiry)..."
-              aria-label="Global travel tools search"
-              className="w-full rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-[#F5FAFC] dark:bg-[#0B1924] pl-12 pr-4 py-3.5 text-sm sm:text-base text-[#172C3A] dark:text-white placeholder:text-[#72828E] focus:outline-none focus:ring-2 focus:ring-[#14A3A8]/40 focus:border-[#14A3A8]"
+              placeholder="Search travel tools, calculators or categories..."
+              aria-label="Search travel tools, calculators or categories"
+              className="w-full h-12 rounded-full border-2 border-[#BAE6FD] dark:border-[#1B4263] bg-white dark:bg-[#0F2940] pl-12 pr-10 text-sm sm:text-base font-medium text-[#102A43] dark:text-white placeholder:text-[#64748B] shadow-[0_6px_18px_-8px_rgba(2,132,199,0.3)] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/45 focus:border-[#0284C7]"
             />
-          </div>
-
-          {searchQuery.trim() && (
-            <div className="mt-4 max-w-2xl mx-auto rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] divide-y divide-[#E3EDF1] dark:divide-[#1E3E50] overflow-hidden bg-[#F5FAFC] dark:bg-[#0B1924]">
-              {searchResults.length === 0 ? (
-                <div className="p-4 text-sm text-[#72828E] text-center">
-                  No direct match for “{searchQuery}”.{' '}
-                  <Link to="/all-tools" className="text-[#0B7285] dark:text-[#5EEAD4] font-semibold hover:underline">
-                    Browse all 100 tools
-                  </Link>
-                </div>
-              ) : (
-                searchResults.map((tool) => (
-                  <Link
-                    key={tool.slug}
-                    to={`/tools/${tool.slug}`}
-                    className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-white dark:hover:bg-[#132B39] transition-colors"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <ToolIcon name={tool.icon} className="w-4 h-4 text-[#0B7285] dark:text-[#5EEAD4] shrink-0" />
-                      <div className="min-w-0">
-                        <div className="text-sm font-semibold text-[#172C3A] dark:text-white truncate">{tool.name}</div>
-                        <div className="text-xs text-[#72828E] truncate">{tool.shortDesc}</div>
-                      </div>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-[#72828E] shrink-0" />
-                  </Link>
-                ))
-              )}
-            </div>
-          )}
-
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#72828E]">
-            <span>Popular searches:</span>
-            {['budget', 'currency', 'flight', 'packing', 'passport', 'weather'].map((term) => (
+            {searchQuery && (
               <button
-                key={term}
                 type="button"
-                onClick={() => setSearchQuery(term)}
-                className="font-semibold text-[#0B7285] dark:text-[#29C2C6] hover:underline cursor-pointer capitalize"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#E0F2FE] dark:bg-[#1B4263] text-[#0369A1] dark:text-white flex items-center justify-center cursor-pointer"
               >
-                {term}
+                <X className="w-3.5 h-3.5" />
               </button>
-            ))}
+            )}
           </div>
 
-          {recentTools.length > 0 && (
-            <div className="mt-6 pt-5 border-t border-[#E3EDF1] dark:border-[#1E3E50]">
-              <div className="text-xs font-semibold text-[#72828E] mb-2.5">Recently Used on This Device</div>
-              <div className="flex flex-wrap gap-2">
-                {recentTools.slice(0, 5).map((t) => (
-                  <Link
-                    key={t.slug}
-                    to={`/tools/${t.slug}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E3EDF1] dark:border-[#1E3E50] bg-[#F5FAFC] dark:bg-[#0B1924] hover:border-[#14A3A8] text-xs font-medium text-[#172C3A] dark:text-[#DCE8F0]"
-                  >
-                    <ToolIcon name={t.icon} className="w-3.5 h-3.5 text-[#0B7285] dark:text-[#5EEAD4]" />
-                    {t.name}
-                  </Link>
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((v) => !v)}
+            aria-expanded={filtersOpen}
+            aria-label="Toggle search filters"
+            className="btn-lime-3d h-12 px-4 sm:px-5 rounded-full flex items-center gap-2 text-xs sm:text-sm font-extrabold cursor-pointer shrink-0 transition-all"
+          >
+            <SlidersHorizontal className="w-4 h-4 sm:w-5 sm:h-5" />
+            <span className="hidden sm:inline">Filters</span>
+          </button>
+        </div>
+
+        {/* Responsive Advanced Filter Panel */}
+        {filtersOpen && (
+          <div className="rounded-3xl bg-white dark:bg-[#0F2940] border-2 border-[#BAE6FD] dark:border-[#1B4263] p-4 sm:p-5 shadow-lg space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-[#486581] dark:text-[#9FC5E0] mb-1">Category</label>
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="w-full h-10 rounded-xl border border-[#BAE6FD] dark:border-[#1B4263] bg-[#F0FAFF] dark:bg-[#071929] px-3 text-xs font-semibold text-[#102A43] dark:text-white"
+                >
+                  <option value="all">All 15 Categories</option>
+                  {DISPLAY_CATEGORIES.map((c) => (
+                    <option key={c.slug} value={c.slug}>{c.name}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#486581] dark:text-[#9FC5E0] mb-1">Country</label>
+                <select
+                  value={selectedCountry}
+                  onChange={(e) => setSelectedCountry(e.target.value)}
+                  className="w-full h-10 rounded-xl border border-[#BAE6FD] dark:border-[#1B4263] bg-[#F0FAFF] dark:bg-[#071929] px-3 text-xs font-semibold text-[#102A43] dark:text-white"
+                >
+                  <option value="all">Any Country</option>
+                  {FEATURED_COUNTRIES.map((c) => (
+                    <option key={c.slug} value={c.slug}>{c.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#486581] dark:text-[#9FC5E0] mb-1">Tool Type</label>
+                <select
+                  value={selectedType}
+                  onChange={(e) => setSelectedType(e.target.value)}
+                  className="w-full h-10 rounded-xl border border-[#BAE6FD] dark:border-[#1B4263] bg-[#F0FAFF] dark:bg-[#071929] px-3 text-xs font-semibold text-[#102A43] dark:text-white"
+                >
+                  <option value="all">All Types</option>
+                  <option value="Calculator">Calculator</option>
+                  <option value="Planner & Checklist">Planner &amp; Checklist</option>
+                  <option value="Converter">Converter</option>
+                  <option value="Lookup & Explorer">Lookup &amp; Explorer</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#486581] dark:text-[#9FC5E0] mb-1">Travel Purpose</label>
+                <select
+                  value={selectedPurpose}
+                  onChange={(e) => setSelectedPurpose(e.target.value)}
+                  className="w-full h-10 rounded-xl border border-[#BAE6FD] dark:border-[#1B4263] bg-[#F0FAFF] dark:bg-[#071929] px-3 text-xs font-semibold text-[#102A43] dark:text-white"
+                >
+                  <option value="all">All Purposes</option>
+                  {['Budgeting', 'Flight', 'Accommodation', 'Planning', 'Logistics', 'Transport', 'International'].map((p) => (
+                    <option key={p} value={p}>{p}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#486581] dark:text-[#9FC5E0] mb-1">Sort By</label>
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  className="w-full h-10 rounded-xl border border-[#BAE6FD] dark:border-[#1B4263] bg-[#F0FAFF] dark:bg-[#071929] px-3 text-xs font-semibold text-[#102A43] dark:text-white"
+                >
+                  <option value="relevant">Most Relevant</option>
+                  <option value="recent">Recently Added</option>
+                  <option value="alpha">Alphabetical (A–Z)</option>
+                </select>
+              </div>
+            </div>
+
+            {hasActiveFilters && (
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E0F2FE] dark:border-[#1B4263]">
+                {selectedCategory !== 'all' && (
+                  <button type="button" onClick={() => setSelectedCategory('all')} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#1B4263] text-[#0369A1] dark:text-[#67E8F9] text-xs font-bold cursor-pointer">
+                    {DISPLAY_CATEGORIES.find((c) => c.slug === selectedCategory)?.shortName} <X className="w-3 h-3" />
+                  </button>
+                )}
+                {selectedCountry !== 'all' && (
+                  <button type="button" onClick={() => setSelectedCountry('all')} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#1B4263] text-[#0369A1] dark:text-[#67E8F9] text-xs font-bold cursor-pointer">
+                    {FEATURED_COUNTRIES.find((c) => c.slug === selectedCountry)?.label} <X className="w-3 h-3" />
+                  </button>
+                )}
+                {selectedType !== 'all' && (
+                  <button type="button" onClick={() => setSelectedType('all')} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#1B4263] text-[#0369A1] dark:text-[#67E8F9] text-xs font-bold cursor-pointer">
+                    {selectedType} <X className="w-3 h-3" />
+                  </button>
+                )}
+                {selectedPurpose !== 'all' && (
+                  <button type="button" onClick={() => setSelectedPurpose('all')} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#1B4263] text-[#0369A1] dark:text-[#67E8F9] text-xs font-bold cursor-pointer">
+                    {selectedPurpose} <X className="w-3 h-3" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={clearAllFilters}
+                  className="ml-auto text-xs font-extrabold text-[#0284C7] dark:text-[#A3E635] hover:underline cursor-pointer"
+                >
+                  Clear All
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Live Filtered Search Results Panel (using circular tool cards!) */}
+        {(hasActiveFilters || sortBy !== 'relevant') && (
+          <div className="rounded-3xl bg-white dark:bg-[#0F2940] border-2 border-[#BAE6FD] dark:border-[#1B4263] p-5 sm:p-6 shadow-md space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-sm font-bold text-[#102A43] dark:text-white">
+                Showing <span className="font-num text-[#0284C7] dark:text-[#67E8F9]">{searchResults.length}</span> real matching tool(s)
+              </div>
+              <button
+                type="button"
+                onClick={clearAllFilters}
+                className="text-xs font-extrabold text-[#0369A1] dark:text-[#A3E635] hover:underline cursor-pointer"
+              >
+                Clear Search &amp; Filters
+              </button>
+            </div>
+
+            {searchResults.length === 0 ? (
+              <div className="py-8 text-center space-y-2">
+                <p className="text-base font-bold text-[#102A43] dark:text-white">No travel tools matched your criteria</p>
+                <p className="text-xs text-[#486581] dark:text-[#9FC5E0]">Try searching for budget, currency, flight, hotel, luggage, passport, or weather.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                {searchResults.slice(0, 15).map((tool) => (
+                  <CircularToolCard key={tool.slug} tool={tool} />
                 ))}
               </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </section>
 
-      {/* SECTIONS 4 & 5 WITH DESKTOP-ONLY 160x600 ADSTERRA SIDEBAR */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:flex xl:items-start xl:gap-8">
-        <div className="flex-1 min-w-0 space-y-20 sm:space-y-24">
-          {/* SECTION 4: POPULAR TRAVEL TOOLS */}
-          <section>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
-                  Popular Travel Tools
-                </h2>
-                <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
-                  Most-used international calculators, live currency tools, and itinerary planners.
-                </p>
-              </div>
-              <Link to="/all-tools" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B7285] dark:text-[#29C2C6] hover:underline whitespace-nowrap">
-                Explore all {ALL_TOOLS.length} tools <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+      {/* 4. POPULAR TRAVEL TOOL CATEGORIES (Directly after search — Circular 3D Carousel!) */}
+      <CircularCategoryCarousel />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {popularTools.slice(0, 8).map((tool) => (
-                <ToolCard key={tool.slug} tool={tool} />
-              ))}
-            </div>
-          </section>
-
-          {/* SECTION 5: EXPLORE TOOLS BY CATEGORY */}
-          <section id="categories">
-            <div className="mb-8">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
-                Explore Tools by Category
-              </h2>
-              <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
-                10 structured travel utility domains built to scale systematically from 100 initial tools to future expansions.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {TOOL_CATEGORIES.map((cat) => (
-                <Link
-                  key={cat.id}
-                  to={`/all-tools?category=${cat.id}`}
-                  className="group rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-4 sm:p-5 hover:border-[#14A3A8] dark:hover:border-[#29C2C6] transition-all flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-xl bg-[#0B7285]/10 dark:bg-[#14A3A8]/15 text-[#0B7285] dark:text-[#5EEAD4] flex items-center justify-center group-hover:bg-[#0B7285] group-hover:text-white transition-colors">
-                        <ToolIcon name={cat.icon} className="w-5 h-5" />
-                      </div>
-                      <span className="font-num text-xs font-semibold text-[#72828E]">{cat.toolCount} tools</span>
-                    </div>
-                    <h3 className="mt-4 text-sm font-bold text-[#172C3A] dark:text-white group-hover:text-[#0B7285] dark:group-hover:text-[#5EEAD4]">
-                      {cat.name}
-                    </h3>
-                    <p className="mt-1.5 text-xs text-[#72828E] dark:text-[#9AB0BE] leading-relaxed">
-                      {cat.description}
-                    </p>
-                  </div>
-                  <div className="mt-4 text-xs font-semibold text-[#0B7285] dark:text-[#29C2C6] inline-flex items-center gap-1">
-                    Browse Category {cat.code} <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        </div>
-
-        {/* Desktop-Only 160x600 Sidebar Banner */}
-        <AdsterraSidebar160x600 className="sticky top-24" />
+      {/* Mobile 320x50 Banner (strictly mobile only, no overflow) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AdsterraMobileBanner320x50 />
       </div>
 
-      {/* SECTION 6: TRAVEL CALCULATOR SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-6 sm:p-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <p className="text-xs font-semibold text-[#0B7285] dark:text-[#29C2C6]">Interactive Trip Cost Estimator</p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
-                Calculate Your Next Trip in Seconds
-              </h2>
-              <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] leading-relaxed">
-                Adjust trip duration, travellers, daily spend, and airfare below for an instant baseline, or open our full 15-tool Travel Calculator suite for hotel taxes, fuel economy, PTO leave days, and group bill splits.
-              </p>
-              <div className="flex flex-wrap gap-3 pt-1">
-                <Link
-                  to="/tools/travel-budget-calculator"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B7285] hover:bg-[#085A69] text-white text-sm font-semibold transition-colors"
-                >
-                  Open Full Budget Calculator <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/tools/group-travel-cost-splitter"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] text-sm font-medium text-[#172C3A] dark:text-white hover:border-[#14A3A8]"
-                >
-                  Group Cost Splitter
-                </Link>
-              </div>
+      {/* 5. EXPLORE TRAVEL TOOLS BY COUNTRY (10 flag cards linking to /country/<slug>/) */}
+      <section aria-label="Explore Travel Tools by Country" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#06B6D4] to-[#0284C7] text-white flex items-center justify-center shadow-sm shrink-0">
+              <Globe className="w-5 h-5" />
             </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] dark:text-white truncate">
+              Explore Travel Tools by Country
+            </h2>
+          </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-[#F5FAFC] dark:bg-[#0B1924] p-5 sm:p-6 space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-medium text-[#72828E] mb-1">Trip Days</label>
-                  <input type="number" min={1} max={90} value={quickDays} onChange={(e) => setQuickDays(Math.max(1, Number(e.target.value)))} className="w-full rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] px-3.5 py-2.5 text-sm font-num text-[#172C3A] dark:text-white" />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-[#72828E] mb-1">Travellers</label>
-                  <input type="number" min={1} max={20} value={quickTravellers} onChange={(e) => setQuickTravellers(Math.max(1, Number(e.target.value)))} className="w-full rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] px-3.5 py-2.5 text-sm font-num text-[#172C3A] dark:text-white" />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-[#72828E] mb-1">Daily Spend / Person ($)</label>
-                  <input type="number" min={10} value={quickDaily} onChange={(e) => setQuickDaily(Math.max(0, Number(e.target.value)))} className="w-full rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] px-3.5 py-2.5 text-sm font-num text-[#172C3A] dark:text-white" />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-[#72828E] mb-1">Total Flights / Rail ($)</label>
-                  <input type="number" min={0} value={quickFlights} onChange={(e) => setQuickFlights(Math.max(0, Number(e.target.value)))} className="w-full rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] px-3.5 py-2.5 text-sm font-num text-[#172C3A] dark:text-white" />
-                </div>
-              </div>
+          <Link
+            to="/countries"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white dark:bg-[#0F2940] border border-[#BAE6FD] dark:border-[#1B4263] hover:border-[#0284C7] text-[#0369A1] dark:text-[#67E8F9] text-xs font-extrabold shadow-sm transition-colors whitespace-nowrap shrink-0"
+          >
+            View All <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
 
-              <div className="pt-4 border-t border-[#E3EDF1] dark:border-[#1E3E50] grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <div className="text-xs text-[#72828E]">Estimated Trip Total</div>
-                  <div className="font-num text-2xl font-extrabold text-[#0B7285] dark:text-[#5EEAD4]">{formatMoney(quickTotal)}</div>
-                </div>
-                <div>
-                  <div className="text-xs text-[#72828E]">Per Traveller</div>
-                  <div className="font-num text-xl font-bold text-[#172C3A] dark:text-white">{formatMoney(quickTotal / Math.max(1, quickTravellers))}</div>
-                </div>
-                <div>
-                  <div className="text-xs text-[#72828E]">With 10% Safety Buffer</div>
-                  <div className="font-num text-xl font-bold text-[#F28C45]">{formatMoney(quickTotal * 1.1)}</div>
-                </div>
-              </div>
+        <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5 sm:gap-3">
+          {FEATURED_COUNTRIES.map((fc) => {
+            const profile = COUNTRIES_DATA.find((c) => c.code === fc.iso2);
+            return (
+              <Link
+                key={fc.slug}
+                to={`/country/${fc.slug}/`}
+                className="group rounded-2xl bg-white dark:bg-[#0F2940] border-2 border-[#BAE6FD] dark:border-[#1B4263] hover:border-[#0284C7] dark:hover:border-[#67E8F9] p-3 flex flex-col items-center justify-center text-center gap-1 shadow-[0_6px_14px_-8px_rgba(2,132,199,0.3)] hover:-translate-y-1 transition-all"
+              >
+                <span className="text-3xl leading-none transition-transform group-hover:scale-110" role="img" aria-label={`${fc.label} flag`}>
+                  {profile?.flag ?? '🌐'}
+                </span>
+                <span className="text-xs font-extrabold text-[#102A43] dark:text-white truncate max-w-full">
+                  {fc.label}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 6. DUAL PROMO BANNERS (Matching Reference Image: Sky Blue Left + Lime Green Right) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {/* Banner A: Plan Your Next Trip */}
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0284C7] via-[#06B6D4] to-[#0284C7] border-2 border-white dark:border-[#67E8F9]/50 shadow-[0_14px_30px_-12px_rgba(2,132,199,0.55)] p-6 sm:p-7 flex items-center justify-between gap-4 text-white">
+          {/* Decorative Suitcase Illustration */}
+          <div className="hidden sm:flex w-28 h-28 rounded-2xl bg-white/15 backdrop-blur-xs border border-white/30 items-center justify-center shrink-0 animate-float-slow">
+            <Luggage className="w-16 h-16 text-[#FEF08A] drop-shadow-md" />
+          </div>
+          <div className="space-y-2.5 flex-1">
+            <h2 className="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-tight">
+              Plan Your Next Trip
+            </h2>
+            <p className="text-sm text-[#E0F2FE] leading-snug max-w-xs">
+              Use smart travel tools, cost calculators and trip planners.
+            </p>
+            <div className="pt-1">
+              <Link
+                to="/tools/itinerary-planner"
+                className="btn-lime-3d inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-extrabold transition-all whitespace-nowrap"
+              >
+                Start Planning <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Banner B: Travel Calculators & Utility Tools */}
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#A3E635] via-[#84CC16] to-[#65A30D] border-2 border-white dark:border-[#BEF264]/60 shadow-[0_14px_30px_-12px_rgba(101,163,13,0.48)] p-6 sm:p-7 flex items-center justify-between gap-4 text-[#102A43]">
+          {/* Decorative Map + Pin Illustration */}
+          <div className="hidden sm:flex w-28 h-28 rounded-2xl bg-white/40 backdrop-blur-xs border border-white/60 items-center justify-center shrink-0 animate-float-reverse">
+            <MapPin className="w-16 h-16 text-[#DC2626] fill-[#EF4444]/25 drop-shadow-md" />
+          </div>
+          <div className="space-y-2.5 flex-1">
+            <h2 className="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-tight text-[#102A43]">
+              Travel Calculators &amp; Utility Tools
+            </h2>
+            <p className="text-sm text-[#1A2E05] font-medium leading-snug max-w-xs">
+              Distance, fuel cost, currency, booking and more travel tools.
+            </p>
+            <div className="pt-1">
+              <Link
+                to="/all-tools"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#F0FAFF] text-[#102A43] text-sm font-extrabold shadow-md transition-all hover:-translate-y-0.5 whitespace-nowrap"
+              >
+                Use Travel Tools <ArrowRight className="w-4 h-4 text-[#65A30D]" />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 7: DESTINATION DISCOVERY SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
-              Destination Discovery
-            </h2>
-            <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
-              Compare international cities by ideal travel seasons, currencies, languages, time zones, and live weather.
-            </p>
-          </div>
-          <Link to="/destinations" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B7285] dark:text-[#29C2C6] hover:underline whitespace-nowrap">
-            Explore all destinations <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {FEATURED_DESTINATIONS.slice(0, 3).map((dest) => (
-            <div key={dest.id} className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] overflow-hidden flex flex-col">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <ResilientImage
-                  src={dest.image}
-                  alt={dest.imageAlt}
-                  fallbackTitle={`${dest.city}, ${dest.country}`}
-                  fallbackGradient={dest.accentGradient}
-                  className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1924]/70 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 text-white">
-                  <div className="text-xs opacity-90">{dest.continent} · {dest.iata}</div>
-                  <h3 className="text-lg font-bold">{dest.city}, {dest.country}</h3>
-                </div>
-              </div>
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] leading-relaxed">{dest.summary}</p>
-                  <div className="text-xs text-[#72828E] space-y-1 pt-1">
-                    <div><strong className="text-[#172C3A] dark:text-[#DCE8F0]">Best Season:</strong> {dest.bestSeason}</div>
-                    <div><strong className="text-[#172C3A] dark:text-[#DCE8F0]">Currency &amp; Time:</strong> <span className="font-num">{dest.currency}</span> · {dest.timezone}</div>
+      {/* 7. WHY CHOOSE RAJTRAVELBOX? TRUST STRIP */}
+      <section aria-label="Why Choose RajTravelBox" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-white dark:bg-[#0F2940] border-2 border-[#BAE6FD] dark:border-[#1B4263] shadow-[0_10px_24px_-12px_rgba(2,132,199,0.28)] px-4 sm:px-6 py-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 divide-y sm:divide-y-0 lg:divide-x divide-[#BAE6FD]/80 dark:divide-[#1B4263]">
+            {[
+              { icon: Luggage, title: `${ALL_TOOLS.length}+`, subtitle: 'Travel Tools', color: 'text-[#0284C7]' },
+              { icon: ShieldCheck, title: 'Easy to', subtitle: 'Use & Accurate', color: 'text-[#0369A1]' },
+              { icon: Users, title: 'For Solo &', subtitle: 'Group Travelers', color: 'text-[#0284C7]' },
+              { icon: Globe, title: 'Global', subtitle: 'Access', color: 'text-[#06B6D4]' },
+              { icon: Headphones, title: 'Helpful', subtitle: 'Travel Planning', color: 'text-[#0369A1]' },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.subtitle} className="flex items-center justify-center gap-3 pt-3 sm:pt-0 lg:px-3">
+                  <div className={`w-10 h-10 rounded-xl bg-[#E0F2FE] dark:bg-[#071929] ${item.color} dark:text-[#67E8F9] flex items-center justify-center shrink-0`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="text-left leading-tight">
+                    <div className="text-xs sm:text-sm font-extrabold text-[#102A43] dark:text-white">{item.title}</div>
+                    <div className="text-xs font-semibold text-[#486581] dark:text-[#9FC5E0]">{item.subtitle}</div>
                   </div>
                 </div>
-                <div className="pt-3 border-t border-[#E3EDF1] dark:border-[#1E3E50] flex items-center justify-between text-xs font-semibold">
-                  <Link to="/tools/destination-weather" className="text-[#0B7285] dark:text-[#5EEAD4] hover:underline">Live Weather</Link>
-                  <Link to="/tools/destination-comparison" className="text-[#72828E] hover:text-[#172C3A] dark:hover:text-white">Compare City →</Link>
-                </div>
-              </div>
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* SECTION 8: COUNTRY INFORMATION SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      {/* Content 300x250 Adsterra Banner */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AdsterraBanner300x250 />
+      </div>
+
+      {/* 8. FEATURED TRAVEL TOOLS (Circular 3D Icon Cards!) */}
+      <section aria-label="Featured Travel Tools" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
-              Country Information Directory
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] dark:text-white">
+              Featured Travel Tools
             </h2>
-            <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
-              Verified country capitals, dialing codes, currencies, electrical plugs, and links to official government visa portals.
+            <p className="text-xs sm:text-sm text-[#486581] dark:text-[#9FC5E0] mt-0.5">
+              Tap the heart icon on any circular tool card to save it for quick access.
             </p>
           </div>
-          <Link to="/countries" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B7285] dark:text-[#29C2C6] hover:underline whitespace-nowrap">
-            Open Country Explorer <ArrowRight className="w-4 h-4" />
+          <Link
+            to="/all-tools"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white dark:bg-[#0F2940] border border-[#BAE6FD] dark:border-[#1B4263] hover:border-[#0284C7] text-[#0369A1] dark:text-[#67E8F9] text-xs font-extrabold shadow-sm whitespace-nowrap shrink-0"
+          >
+            View All <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {COUNTRIES_DATA.slice(0, 8).map((c) => (
-            <Link
-              key={c.code}
-              to="/tools/country-information"
-              className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-4 hover:border-[#14A3A8] transition-colors space-y-2"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-base font-bold text-[#172C3A] dark:text-white">{c.flag} {c.name}</span>
-                <span className="font-num text-xs font-semibold text-[#0B7285] dark:text-[#5EEAD4]">{c.currencyCode}</span>
-              </div>
-              <div className="text-xs text-[#72828E] space-y-0.5">
-                <div>Capital: {c.capital} · {c.continent}</div>
-                <div className="font-num">Dial: {c.callingCode} · Plugs: {c.plugTypes}</div>
-              </div>
-            </Link>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 sm:gap-7">
+          {featuredTools.map((tool) => (
+            <CircularToolCard key={tool.slug} tool={tool} />
           ))}
         </div>
       </section>
 
-      {/* SECTION 9: CURRENCY AND TIME ZONE TOOLS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Live Currency Card */}
-          <div className="lg:col-span-7 rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-6 space-y-5">
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <h2 className="text-xl font-bold text-[#172C3A] dark:text-white">Live Currency Converter</h2>
-                <p className="text-xs text-[#72828E] mt-0.5">
-                  Powered by Frankfurter API (European Central Bank) · {fxData?.date ?? 'Loading...'}
-                </p>
-              </div>
-              <Link to="/tools/currency-converter" className="text-xs font-semibold text-[#0B7285] dark:text-[#5EEAD4] hover:underline whitespace-nowrap">
-                Full Converter →
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input
-                type="number"
-                min={0}
-                value={fxAmount}
-                onChange={(e) => setFxAmount(Math.max(0, Number(e.target.value)))}
-                aria-label="Currency amount"
-                className="rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-[#F5FAFC] dark:bg-[#0B1924] px-3.5 py-2.5 text-sm font-num text-[#172C3A] dark:text-white"
-              />
-              <select value={fxFrom} onChange={(e) => setFxFrom(e.target.value)} aria-label="From currency" className="rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-[#F5FAFC] dark:bg-[#0B1924] px-3.5 py-2.5 text-sm text-[#172C3A] dark:text-white">
-                {['USD', 'EUR', 'GBP', 'INR', 'JPY', 'AUD', 'CAD', 'SGD', 'CHF'].map((c) => <option key={c} value={c}>{c}</option>)}
-              </select>
-              <select value={fxTo} onChange={(e) => setFxTo(e.target.value)} aria-label="To currency" className="rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-[#F5FAFC] dark:bg-[#0B1924] px-3.5 py-2.5 text-sm text-[#172C3A] dark:text-white">
-                {['EUR', 'USD', 'GBP', 'INR', 'JPY', 'AUD', 'CAD', 'SGD', 'CHF'].map((c) => <option key={c} value={c}>{c}</option>)}
-              </select>
-            </div>
-
-            <div className="rounded-xl bg-[#F5FAFC] dark:bg-[#0B1924] border border-[#E3EDF1] dark:border-[#1E3E50] p-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="font-num text-2xl font-extrabold text-[#0B7285] dark:text-[#5EEAD4]">
-                {fxRate > 0 ? formatMoney(fxAmount * fxRate, fxTo) : 'Loading...'}
-              </div>
-              <div className="font-num text-xs text-[#72828E]">
-                1 {fxFrom} = {fxRate > 0 ? fxRate.toFixed(4) : '—'} {fxTo}
-              </div>
-            </div>
-          </div>
-
-          {/* Live World Clocks Card */}
-          <div className="lg:col-span-5 rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-xl font-bold text-[#172C3A] dark:text-white">Global Travel Clocks</h2>
-                <p className="text-xs text-[#72828E] mt-0.5">Live IANA DST-aware local time</p>
-              </div>
-              <Link to="/tools/world-clock" className="text-xs font-semibold text-[#0B7285] dark:text-[#5EEAD4] hover:underline whitespace-nowrap">
-                All Zones →
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                { city: 'New Delhi', tz: 'Asia/Kolkata' },
-                { city: 'London', tz: 'Europe/London' },
-                { city: 'New York', tz: 'America/New_York' },
-                { city: 'Tokyo', tz: 'Asia/Tokyo' },
-              ].map((hub) => (
-                <div key={hub.city} className="rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-[#F5FAFC] dark:bg-[#0B1924] p-3">
-                  <div className="text-xs font-semibold text-[#72828E]">{hub.city}</div>
-                  <div className="font-num text-sm font-bold text-[#172C3A] dark:text-white mt-1">{formatTimeInZone(hub.tz, clockNow)}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 10: TRAVEL PLANNING SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
-            End-to-End Travel Planning Suite
-          </h2>
-          <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
-            Coordinate itineraries, check passport validity, balance cabin luggage, and track your departure countdown.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {[
-            { slug: 'itinerary-planner', title: 'Trip Itinerary Planner', desc: 'Build day-by-day schedules with times, costs, and downloadable trip sheets.', icon: 'Map' },
-            { slug: 'packing-list-generator', title: 'Smart Packing Generator', desc: 'Tailored checkable luggage lists scaled by nights, climate, and family size.', icon: 'Luggage' },
-            { slug: 'passport-expiry-checker', title: 'Passport Expiry Checker', desc: 'Verify 3-month and 6-month rules with direct links to official portals.', icon: 'BookMarked' },
-            { slug: 'trip-countdown-calculator', title: 'Trip Countdown Timer', desc: 'Live second-by-second countdown clock to your international departure.', icon: 'Hourglass' },
-          ].map((item) => (
-            <Link
-              key={item.slug}
-              to={`/tools/${item.slug}`}
-              className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-5 hover:border-[#F28C45] transition-colors flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-[#F28C45]/12 text-[#F28C45] flex items-center justify-center">
-                  <ToolIcon name={item.icon} className="w-5 h-5" />
-                </div>
-                <h3 className="mt-4 text-base font-bold text-[#172C3A] dark:text-white">{item.title}</h3>
-                <p className="mt-1.5 text-sm text-[#72828E] dark:text-[#9AB0BE]">{item.desc}</p>
-              </div>
-              <span className="mt-4 text-xs font-semibold text-[#0B7285] dark:text-[#5EEAD4]">Launch planner →</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 11: WHY CHOOSE RAJTRAVELBOX? */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-6 sm:p-10">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white mb-6">
-            Why Choose RajTravelBox?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: Compass, title: '100 Genuine Utilities', desc: 'Every calculator, converter, and planner executes real travel math with instant copy and text exports.' },
-              { icon: Globe, title: 'Transparent Open Data', desc: 'Live Frankfurter ECB rates, Open-Meteo forecasts, and official government visa links with clear source attribution.' },
-              { icon: ShieldCheck, title: 'Browser-First Privacy', desc: 'Personal trip budgets, packing lists, and expiry reminders stay locally in your browser without forced signups.' },
-              { icon: Sliders, title: 'Built to Scale Cleanly', desc: 'Designed under the RajToolBox Network architecture to grow systematically while staying fast on mobile and desktop.' },
-            ].map((item) => (
-              <div key={item.title} className="space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#0B7285]/10 dark:bg-[#14A3A8]/15 text-[#0B7285] dark:text-[#5EEAD4] flex items-center justify-center">
-                  <item.icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-[#172C3A] dark:text-white">{item.title}</h3>
-                <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 12: HOW IT WORKS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
-            How It Works
-          </h2>
-          <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
-            Plan faster in three straightforward steps — zero account walls.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            { num: '01', title: 'Choose Your Travel Tool', body: 'Search across 100 specialized calculators, live currency & weather utilities, or browse by category.' },
-            { num: '02', title: 'Customize Real Trip Inputs', body: 'Select currencies, metric or imperial units, airports, dates, and travel styles with instant validation.' },
-            { num: '03', title: 'Copy, Export & Go', body: 'Copy formatted summaries to share with companions or download checklists and itineraries directly.' },
-          ].map((step) => (
-            <div key={step.num} className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-6 space-y-3">
-              <div className="font-num text-sm font-bold text-[#0B7285] dark:text-[#5EEAD4]">{step.num}.</div>
-              <h3 className="text-lg font-bold text-[#172C3A] dark:text-white">{step.title}</h3>
-              <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] leading-relaxed">{step.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 13: LATEST TRAVEL GUIDES AND ARTICLES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
-              Latest Travel Guides &amp; Articles
-            </h2>
-            <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
-              Practical field guides on budgeting, passport rules, jet lag, and international luggage standards.
-            </p>
-          </div>
-          <Link to="/travel-guides" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B7285] dark:text-[#29C2C6] hover:underline whitespace-nowrap">
-            Read all guides <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {TRAVEL_GUIDES.map((g) => (
-            <Link
-              key={g.slug}
-              to={`/travel-guides#${g.slug}`}
-              className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] p-5 hover:border-[#14A3A8] transition-colors flex flex-col justify-between space-y-4"
-            >
-              <div>
-                <div className="text-xs text-[#72828E] flex items-center gap-2">
-                  <span className="font-semibold text-[#0B7285] dark:text-[#5EEAD4]">{g.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{g.readMinutes} min read</span>
-                </div>
-                <h3 className="mt-2.5 text-base font-bold text-[#172C3A] dark:text-white leading-snug">{g.title}</h3>
-                <p className="mt-2 text-xs text-[#72828E] dark:text-[#9AB0BE] leading-relaxed">{g.excerpt}</p>
-              </div>
-              <span className="text-xs font-semibold text-[#0B7285] dark:text-[#29C2C6]">Read guide →</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ADSTERRA NATIVE BANNER & OPTIONAL SMARTLINK BETWEEN TRAVEL GUIDES AND FAQ */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      {/* Adsterra Native Banner & Optional Smartlink */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <AdsterraNativeBanner />
         <AdsterraSmartlink />
       </div>
 
-      {/* SECTION 14: FREQUENTLY ASKED QUESTIONS */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172C3A] dark:text-white">
+      {/* 9. FREQUENTLY ASKED QUESTIONS ACCORDION */}
+      <section aria-label="Frequently Asked Questions" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <div className="text-center">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#102A43] dark:text-white">
             Frequently Asked Questions
           </h2>
-          <p className="text-sm text-[#72828E] dark:text-[#9AB0BE] mt-1.5">
-            Clear answers about RajTravelBox data sources, accuracy, and privacy.
+          <p className="text-sm text-[#486581] dark:text-[#9FC5E0] mt-1">
+            Clear answers about RajTravelBox tools, live APIs, and local privacy.
           </p>
         </div>
 
@@ -760,18 +520,25 @@ export function HomePage() {
           {HOME_FAQS.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
-              <div key={faq.q} className="rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] overflow-hidden">
+              <div
+                key={faq.q}
+                className="rounded-2xl border-2 border-[#BAE6FD] dark:border-[#1B4263] bg-white dark:bg-[#0F2940] overflow-hidden shadow-xs"
+              >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   aria-expanded={isOpen}
                   className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
-                  <span className="text-sm sm:text-base font-semibold text-[#172C3A] dark:text-white">{faq.q}</span>
-                  <ChevronDown className={`w-4 h-4 text-[#72828E] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  <span className="text-sm sm:text-base font-bold text-[#102A43] dark:text-white">{faq.q}</span>
+                  <ChevronDown
+                    className={`w-5 h-5 text-[#0284C7] dark:text-[#67E8F9] shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                  />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 text-sm text-[#72828E] dark:text-[#9AB0BE] leading-relaxed border-t border-[#E3EDF1]/70 dark:border-[#1E3E50] pt-3">
+                  <div className="px-5 pb-4 pt-2 text-sm text-[#486581] dark:text-[#9FC5E0] leading-relaxed border-t border-[#E0F2FE] dark:border-[#1B4263]">
                     {faq.a}
                   </div>
                 )}

@@ -2,65 +2,59 @@ import React from 'react';
 
 interface BrandLogoProps {
   variant?: 'full' | 'compact';
+  onDark?: boolean;
   className?: string;
 }
 
-export function BrandLogo({ variant = 'full', className = '' }: BrandLogoProps) {
+export function BrandLogo({ variant = 'full', onDark = false, className = '' }: BrandLogoProps) {
   return (
     <span className={`inline-flex items-center gap-2 sm:gap-2.5 select-none whitespace-nowrap shrink-0 ${className}`}>
       <svg
-        width={variant === 'compact' ? 34 : 36}
-        height={variant === 'compact' ? 34 : 36}
+        width={variant === 'compact' ? 32 : 36}
+        height={variant === 'compact' ? 32 : 36}
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="w-8 h-8 sm:w-9 sm:h-9 shrink-0"
+        className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 drop-shadow-sm"
       >
         <defs>
-          <linearGradient id="rtb-logo-ocean" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#0B7285" />
-            <stop offset="100%" stopColor="#14A3A8" />
+          <linearGradient id="rtb-globe-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#67E8F9" />
+            <stop offset="52%" stopColor="#0284C7" />
+            <stop offset="100%" stopColor="#0369A1" />
           </linearGradient>
-          <linearGradient id="rtb-logo-sunset" x1="36" y1="10" x2="54" y2="30" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#F5C96A" />
-            <stop offset="100%" stopColor="#F28C45" />
+          <linearGradient id="rtb-lime-swoosh" x1="8" y1="42" x2="58" y2="18" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#84CC16" />
+            <stop offset="55%" stopColor="#A3E635" />
+            <stop offset="100%" stopColor="#D9F99D" />
           </linearGradient>
         </defs>
-        <rect width="64" height="64" rx="16" fill="url(#rtb-logo-ocean)" />
-        {/* Modern Globe */}
-        <circle cx="29" cy="35" r="16.5" stroke="#FFFFFF" strokeWidth="2.3" strokeOpacity="0.94" />
-        <ellipse cx="29" cy="35" rx="8.2" ry="16.5" stroke="#FFFFFF" strokeWidth="1.9" strokeOpacity="0.65" />
-        <path d="M13 35H45" stroke="#FFFFFF" strokeWidth="1.9" strokeOpacity="0.65" />
-        <path d="M15.5 26.8C20.8 28.8 37.2 28.8 42.5 26.8" stroke="#FFFFFF" strokeWidth="1.7" strokeOpacity="0.55" />
-        <path d="M15.5 43.2C20.8 41.2 37.2 41.2 42.5 43.2" stroke="#FFFFFF" strokeWidth="1.7" strokeOpacity="0.55" />
-        {/* Flight Route Arc */}
+        <circle cx="32" cy="32" r="28" fill="url(#rtb-globe-grad)" stroke={onDark ? 'rgba(255,255,255,0.65)' : '#FFFFFF'} strokeWidth="3" />
+        {/* Globe grid lines */}
+        <ellipse cx="32" cy="32" rx="12" ry="22" stroke="rgba(255,255,255,0.55)" strokeWidth="2" />
+        <path d="M10 32H54" stroke="rgba(255,255,255,0.55)" strokeWidth="2" />
+        <path d="M14 21C22 24 42 24 50 21" stroke="rgba(255,255,255,0.45)" strokeWidth="1.8" />
+        <path d="M14 43C22 40 42 40 50 43" stroke="rgba(255,255,255,0.45)" strokeWidth="1.8" />
+        {/* Fresh lime flight swoosh */}
         <path
-          d="M14 20.5C20.5 13 30 11.2 37 13.8"
-          stroke="#F5C96A"
-          strokeWidth="2.2"
+          d="M11 40C20 50 42 48 53 23"
+          stroke="url(#rtb-lime-swoosh)"
+          strokeWidth="4.2"
           strokeLinecap="round"
-          strokeDasharray="2.5 3.2"
         />
-        {/* Subtle Plane Arrowhead on Route */}
-        <path d="M24 14.3L28.5 13.2L25.8 17.1L25.4 15.1L24 14.3Z" fill="#F5C96A" />
-        {/* Stylish Location Pin */}
+        {/* Crisp white & lime airplane */}
         <path
-          d="M44.5 11.5C40.1 11.5 36.5 15.1 36.5 19.5C36.5 25 44.5 32.5 44.5 32.5C44.5 32.5 52.5 25 52.5 19.5C52.5 15.1 48.9 11.5 44.5 11.5Z"
-          fill="url(#rtb-logo-sunset)"
-          stroke="#FFFFFF"
-          strokeWidth="2"
+          d="M49 14L31 24L24 21L21 23L27 28L23 34L26 35L32 30L42 36L45 34L39 26L52 17C53 16 52 13 49 14Z"
+          fill="#FFFFFF"
         />
-        <circle cx="44.5" cy="19.5" r="2.8" fill="#0B1924" />
       </svg>
 
       {variant === 'full' && (
-        <span className="text-base sm:text-[19px] font-extrabold tracking-tight leading-none">
-          <span className="text-[#172C3A] dark:text-white">Raj</span>
-          <span className="bg-gradient-to-r from-[#0B7285] to-[#14A3A8] dark:from-[#29C2C6] dark:to-[#5EEAD4] bg-clip-text text-transparent">
-            Travel
-          </span>
-          <span className="text-[#172C3A] dark:text-white">Box</span>
+        <span className="text-[17px] sm:text-[21px] font-extrabold tracking-tight leading-none">
+          <span className={onDark ? 'text-white' : 'text-[#0369A1] dark:text-white'}>Raj</span>
+          <span className={onDark ? 'text-[#A3E635]' : 'text-[#0284C7] dark:text-[#67E8F9]'}>Travel</span>
+          <span className={onDark ? 'text-[#BEF264]' : 'text-[#65A30D] dark:text-[#A3E635]'}>Box</span>
         </span>
       )}
     </span>

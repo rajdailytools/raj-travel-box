@@ -5,20 +5,28 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-ocean-700: #085A69;
-  --color-ocean-600: #0B7285;
-  --color-ocean-500: #14A3A8;
-  --color-ocean-400: #29C2C6;
-  --color-sunset-500: #F28C45;
-  --color-sunset-600: #DC742D;
-  --color-sunlight-400: #F5C96A;
-  --color-canvas-light: #F5FAFC;
-  --color-canvas-dark: #0B1924;
-  --color-card-dark: #132B39;
-  --color-ink-main: #172C3A;
-  --color-ink-muted: #72828E;
-  --color-border-light: #E3EDF1;
-  --color-border-dark: #1E3E50;
+  /* Brand Palette – Sky Blue, Ocean Blue, Cyan, Aqua & Fresh Lime */
+  --color-sky-brand: #0284C7;
+  --color-ocean-brand: #0369A1;
+  --color-cyan-brand: #06B6D4;
+  --color-aqua-brand: #67E8F9;
+  --color-lime-brand: #84CC16;
+  --color-fresh-lime: #A3E635;
+  --color-light-canvas: #F0FAFF;
+  --color-ink-main: #102A43;
+  --color-ink-muted: #486581;
+  --color-soft-border: #BAE6FD;
+
+  /* Semantic Aliases */
+  --color-ocean-700: #0369A1;
+  --color-ocean-600: #0284C7;
+  --color-ocean-500: #06B6D4;
+  --color-ocean-400: #67E8F9;
+  --color-canvas-light: #F0FAFF;
+  --color-canvas-dark: #071929;
+  --color-card-dark: #0F2940;
+  --color-border-light: #BAE6FD;
+  --color-border-dark: #1B4263;
 }
 
 @layer base {
@@ -26,19 +34,28 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     overflow-x: hidden;
+    background-color: #F0FAFF;
+  }
+
+  html.dark {
+    background-color: #071929;
   }
 
   body {
     overflow-x: hidden;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #F0FAFF;
+    color: #102A43;
+  }
+
+  html.dark body {
+    background-color: #071929;
+    color: #ECF7FF;
+    letter-spacing: 0.008em;
   }
 
   h1, h2, h3 {
     text-wrap: balance;
-  }
-
-  .dark body {
-    letter-spacing: 0.008em;
   }
 }
 
@@ -49,6 +66,109 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly for horizontal pill & carousel rows */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 3D Glossy Circular Badge Depth */
+.circle-3d-blue {
+  background: radial-gradient(circle at 30% 24%, #67E8F9 0%, #06B6D4 28%, #0284C7 68%, #0369A1 100%);
+  box-shadow:
+    inset 0 6px 14px rgba(255, 255, 255, 0.55),
+    inset 0 -8px 16px rgba(3, 69, 121, 0.42),
+    0 12px 24px -8px rgba(2, 132, 199, 0.48),
+    0 0 0 4px rgba(255, 255, 255, 0.92),
+    0 0 0 6px rgba(103, 232, 249, 0.55);
+}
+
+.circle-3d-lime {
+  background: radial-gradient(circle at 30% 24%, #ECFCCB 0%, #A3E635 32%, #84CC16 70%, #4D7C0F 100%);
+  box-shadow:
+    inset 0 6px 14px rgba(255, 255, 255, 0.65),
+    inset 0 -8px 16px rgba(63, 98, 18, 0.35),
+    0 12px 24px -8px rgba(132, 204, 22, 0.52),
+    0 0 0 4px rgba(255, 255, 255, 0.92),
+    0 0 0 6px rgba(163, 230, 53, 0.55);
+}
+
+.circle-3d-cyan {
+  background: radial-gradient(circle at 30% 24%, #CFFAFE 0%, #67E8F9 28%, #06B6D4 68%, #0E7490 100%);
+  box-shadow:
+    inset 0 6px 14px rgba(255, 255, 255, 0.6),
+    inset 0 -8px 16px rgba(8, 86, 110, 0.38),
+    0 12px 24px -8px rgba(6, 182, 212, 0.48),
+    0 0 0 4px rgba(255, 255, 255, 0.92),
+    0 0 0 6px rgba(103, 232, 249, 0.55);
+}
+
+.dark .circle-3d-blue,
+.dark .circle-3d-lime,
+.dark .circle-3d-cyan {
+  box-shadow:
+    inset 0 6px 14px rgba(255, 255, 255, 0.42),
+    inset 0 -8px 16px rgba(7, 25, 41, 0.45),
+    0 14px 26px -10px rgba(0, 0, 0, 0.65),
+    0 0 0 3px rgba(15, 41, 64, 0.95),
+    0 0 0 5px rgba(103, 232, 249, 0.35);
+}
+
+/* Primary Lime CTA 3D button */
+.btn-lime-3d {
+  background: linear-gradient(180deg, #BEF264 0%, #A3E635 45%, #84CC16 100%);
+  color: #102A43;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 4px rgba(77, 124, 15, 0.28),
+    0 8px 18px -6px rgba(132, 204, 22, 0.55);
+}
+
+.btn-lime-3d:hover {
+  background: linear-gradient(180deg, #D9F99D 0%, #BEF264 45%, #84CC16 100%);
+  transform: translateY(-1px);
+}
+
+.btn-lime-3d:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Gentle 3D float animations */
+@keyframes rtb-float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes rtb-float-reverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(7px) rotate(-1.5deg); }
+}
+
+@keyframes rtb-plane-drift {
+  0%, 100% { transform: translate(0px, 0px) rotate(-6deg); }
+  50% { transform: translate(10px, -6px) rotate(-3deg); }
+}
+
+.animate-float-slow {
+  animation: rtb-float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: rtb-float-reverse 6.2s ease-in-out infinite;
+}
+
+.animate-plane-drift {
+  animation: rtb-plane-drift 7s ease-in-out infinite;
+}
+
+/* Safe-area spacing helper for floating mobile bottom bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
 @media (prefers-reduced-motion: reduce) {

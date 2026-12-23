@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Globe, MapPin, Search, X } from 'lucide-react';
-import { searchTools } from '../data/toolsRegistry';
+import { ALL_TOOLS, searchTools } from '../data/toolsRegistry';
 import { COUNTRIES_DATA } from '../data/countriesData';
 import { AIRPORTS_AND_CITIES } from '../data/airportsAndCities';
 import { getCategoryById } from '../data/categories';
+import { getCountrySlugByIso2 } from '../data/displayCategories';
 import { ToolIcon } from './ToolIcon';
 
 export function GlobalSearchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -52,28 +53,28 @@ export function GlobalSearchModal({ open, onClose }: { open: boolean; onClose: (
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0B1924]/60 backdrop-blur-sm p-4 pt-16 sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#071929]/60 backdrop-blur-sm p-4 pt-16 sm:pt-24"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border border-[#E3EDF1] dark:border-[#1E3E50] bg-white dark:bg-[#132B39] shadow-2xl overflow-hidden"
+        className="w-full max-w-2xl rounded-2xl border border-[#BAE6FD] dark:border-[#1E4A6B] bg-white dark:bg-[#0D263B] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E3EDF1] dark:border-[#1E3E50]">
-          <Search className="w-5 h-5 text-[#0B7285] dark:text-[#29C2C6] shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E0F2FE] dark:border-[#1B4260]">
+          <Search className="w-5 h-5 text-[#0284C7] dark:text-[#67E8F9] shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 100 travel tools, currencies, airports, countries, or cities..."
-            className="w-full bg-transparent text-sm sm:text-base text-[#172C3A] dark:text-white placeholder:text-[#72828E] focus:outline-none"
+            placeholder={`Search ${ALL_TOOLS.length} travel tools, currencies, airports, countries, or cities...`}
+            className="w-full bg-transparent text-sm sm:text-base text-[#102A43] dark:text-white placeholder:text-[#627D98] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="p-1.5 rounded-lg text-[#72828E] hover:text-[#172C3A] dark:hover:text-white cursor-pointer"
+            className="p-1.5 rounded-full text-[#627D98] hover:bg-[#E0F2FE] dark:hover:bg-[#123A58] hover:text-[#0369A1] dark:hover:text-white cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -81,11 +82,13 @@ export function GlobalSearchModal({ open, onClose }: { open: boolean; onClose: (
 
         <div className="max-h-[65vh] overflow-y-auto p-4 space-y-5">
           <div>
-            <div className="text-xs font-semibold text-[#72828E] mb-2">
+            <div className="text-xs font-bold text-[#627D98] dark:text-[#9FC6E0] mb-2">
               {query.trim() ? `Matching Travel Tools (${toolMatches.length})` : 'Suggested Popular Tools'}
             </div>
             {toolMatches.length === 0 ? (
-              <p className="text-sm text-[#72828E] py-4">No travel tools matched “{query}”. Try keywords like budget, currency, flight, visa, packing, or weather.</p>
+              <p className="text-sm text-[#627D98] dark:text-[#9FC6E0] py-4">
+                No travel tools matched “{query}”. Try keywords like budget, currency, flight, visa, packing, or weather.
+              </p>
             ) : (
               <div className="space-y-1">
                 {toolMatches.map((tool) => (
@@ -93,18 +96,20 @@ export function GlobalSearchModal({ open, onClose }: { open: boolean; onClose: (
                     key={tool.slug}
                     to={`/tools/${tool.slug}`}
                     onClick={onClose}
-                    className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-[#F5FAFC] dark:hover:bg-[#0B1924] transition-colors"
+                    className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-[#F0FAFF] dark:hover:bg-[#071929] transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-[#0B7285]/10 dark:bg-[#14A3A8]/15 text-[#0B7285] dark:text-[#5EEAD4] flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#06B6D4] to-[#0284C7] text-white flex items-center justify-center shrink-0 shadow-sm">
                         <ToolIcon name={tool.icon} className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-sm font-semibold text-[#172C3A] dark:text-white truncate">{tool.name}</div>
-                        <div className="text-xs text-[#72828E] truncate">{getCategoryById(tool.category).name} · {tool.shortDesc}</div>
+                        <div className="text-sm font-bold text-[#102A43] dark:text-white truncate">{tool.name}</div>
+                        <div className="text-xs text-[#627D98] dark:text-[#9FC6E0] truncate">
+                          {getCategoryById(tool.category).name} · {tool.shortDesc}
+                        </div>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#72828E] shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-[#0284C7] dark:text-[#67E8F9] shrink-0" />
                   </Link>
                 ))}
               </div>
@@ -113,38 +118,45 @@ export function GlobalSearchModal({ open, onClose }: { open: boolean; onClose: (
 
           {countryMatches.length > 0 && (
             <div>
-              <div className="text-xs font-semibold text-[#72828E] mb-2">Countries</div>
+              <div className="text-xs font-bold text-[#627D98] dark:text-[#9FC6E0] mb-2">Countries</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {countryMatches.map((c) => (
-                  <Link
-                    key={c.code}
-                    to="/countries"
-                    onClick={onClose}
-                    className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] hover:border-[#14A3A8] text-sm"
-                  >
-                    <Globe className="w-4 h-4 text-[#14A3A8] shrink-0" />
-                    <span className="font-medium text-[#172C3A] dark:text-white">{c.flag} {c.name}</span>
-                    <span className="text-xs text-[#72828E] ml-auto font-num">{c.currencyCode}</span>
-                  </Link>
-                ))}
+                {countryMatches.map((c) => {
+                  const slug = getCountrySlugByIso2(c.code);
+                  return (
+                    <Link
+                      key={c.code}
+                      to={slug ? `/country/${slug}/` : '/countries'}
+                      onClick={onClose}
+                      className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#BAE6FD] dark:border-[#1E4A6B] hover:border-[#0284C7] dark:hover:border-[#67E8F9] text-sm transition-colors"
+                    >
+                      <Globe className="w-4 h-4 text-[#0284C7] dark:text-[#67E8F9] shrink-0" />
+                      <span className="font-semibold text-[#102A43] dark:text-white">
+                        {c.flag} {c.name}
+                      </span>
+                      <span className="text-xs text-[#627D98] dark:text-[#9FC6E0] ml-auto font-num">{c.currencyCode}</span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           )}
 
           {cityMatches.length > 0 && (
             <div>
-              <div className="text-xs font-semibold text-[#72828E] mb-2">Destinations & Airports</div>
+              <div className="text-xs font-bold text-[#627D98] dark:text-[#9FC6E0] mb-2">Destinations & Airports</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {cityMatches.map((a) => (
                   <Link
                     key={a.iata}
                     to="/destinations"
                     onClick={onClose}
-                    className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#E3EDF1] dark:border-[#1E3E50] hover:border-[#14A3A8] text-sm"
+                    className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#BAE6FD] dark:border-[#1E4A6B] hover:border-[#0284C7] dark:hover:border-[#67E8F9] text-sm transition-colors"
                   >
-                    <MapPin className="w-4 h-4 text-[#F28C45] shrink-0" />
-                    <span className="font-medium text-[#172C3A] dark:text-white">{a.city}, {a.country}</span>
-                    <span className="text-xs text-[#72828E] ml-auto font-num">{a.iata}</span>
+                    <MapPin className="w-4 h-4 text-[#84CC16] shrink-0" />
+                    <span className="font-semibold text-[#102A43] dark:text-white">
+                      {a.city}, {a.country}
+                    </span>
+                    <span className="text-xs text-[#627D98] dark:text-[#9FC6E0] ml-auto font-num">{a.iata}</span>
                   </Link>
                 ))}
               </div>
@@ -152,9 +164,13 @@ export function GlobalSearchModal({ open, onClose }: { open: boolean; onClose: (
           )}
         </div>
 
-        <div className="px-4 py-2.5 bg-[#F5FAFC] dark:bg-[#0B1924] border-t border-[#E3EDF1] dark:border-[#1E3E50] flex items-center justify-between text-xs text-[#72828E]">
-          <span>Browse all 100 working tools</span>
-          <Link to={`/all-tools${query ? `?q=${encodeURIComponent(query)}` : ''}`} onClick={onClose} className="font-semibold text-[#0B7285] dark:text-[#5EEAD4] hover:underline">
+        <div className="px-4 py-2.5 bg-[#F0FAFF] dark:bg-[#071929] border-t border-[#BAE6FD] dark:border-[#1B4260] flex items-center justify-between text-xs text-[#486581] dark:text-[#9FC6E0]">
+          <span>Browse all {ALL_TOOLS.length} working tools</span>
+          <Link
+            to={`/all-tools${query ? `?q=${encodeURIComponent(query)}` : ''}`}
+            onClick={onClose}
+            className="font-bold text-[#0284C7] dark:text-[#67E8F9] hover:underline"
+          >
             View Full Directory →
           </Link>
         </div>
