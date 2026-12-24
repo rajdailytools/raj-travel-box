@@ -5,7 +5,7 @@ import { ALL_TOOLS, searchTools } from '../data/toolsRegistry';
 import { COUNTRIES_DATA } from '../data/countriesData';
 import { AIRPORTS_AND_CITIES } from '../data/airportsAndCities';
 import { getCategoryById } from '../data/categories';
-import { getCountrySlugByIso2 } from '../data/displayCategories';
+import { EDUCATIONAL_GUIDES } from '../data/guidesData';
 import { ToolIcon } from './ToolIcon';
 
 export function GlobalSearchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -34,6 +34,13 @@ export function GlobalSearchModal({ open, onClose }: { open: boolean; onClose: (
   }, [open, onClose]);
 
   const toolMatches = useMemo(() => searchTools(query).slice(0, 7), [query]);
+  const guideMatches = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    return EDUCATIONAL_GUIDES.filter(
+      (g) => g.title.toLowerCase().includes(q) || g.excerpt.toLowerCase().includes(q) || g.group.toLowerCase().includes(q)
+    ).slice(0, 3);
+  }, [query]);
   const countryMatches = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
@@ -67,7 +74,7 @@ export function GlobalSearchModal({ open, onClose }: { open: boolean; onClose: (
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Search ${ALL_TOOLS.length} travel tools, currencies, airports, countries, or cities...`}
+            placeholder={`Search ${ALL_TOOLS.length} travel tools, guides, currencies, or airports...`}
             className="w-full bg-transparent text-sm sm:text-base text-[#102A43] dark:text-white placeholder:text-[#627D98] focus:outline-none"
           />
           <button
@@ -116,27 +123,43 @@ export function GlobalSearchModal({ open, onClose }: { open: boolean; onClose: (
             )}
           </div>
 
+          {guideMatches.length > 0 && (
+            <div>
+              <div className="text-xs font-bold text-[#627D98] dark:text-[#9FC6E0] mb-2">Travel Guides</div>
+              <div className="space-y-1">
+                {guideMatches.map((g) => (
+                  <Link
+                    key={g.slug}
+                    to={`/guides/${g.slug}`}
+                    onClick={onClose}
+                    className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl border border-[#BAE6FD] dark:border-[#1E4A6B] hover:border-[#F28C45] text-sm transition-colors"
+                  >
+                    <span className="font-semibold text-[#102A43] dark:text-white truncate">{g.title}</span>
+                    <span className="text-xs text-[#F28C45] font-semibold shrink-0">{g.readMinutes} min</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
           {countryMatches.length > 0 && (
             <div>
-              <div className="text-xs font-bold text-[#627D98] dark:text-[#9FC6E0] mb-2">Countries</div>
+              <div className="text-xs font-bold text-[#627D98] dark:text-[#9FC6E0] mb-2">Country Tool Lookup</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {countryMatches.map((c) => {
-                  const slug = getCountrySlugByIso2(c.code);
-                  return (
-                    <Link
-                      key={c.code}
-                      to={slug ? `/country/${slug}/` : '/countries'}
-                      onClick={onClose}
-                      className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#BAE6FD] dark:border-[#1E4A6B] hover:border-[#0284C7] dark:hover:border-[#67E8F9] text-sm transition-colors"
-                    >
-                      <Globe className="w-4 h-4 text-[#0284C7] dark:text-[#67E8F9] shrink-0" />
-                      <span className="font-semibold text-[#102A43] dark:text-white">
-                        {c.flag} {c.name}
-                      </span>
-                      <span className="text-xs text-[#627D98] dark:text-[#9FC6E0] ml-auto font-num">{c.currencyCode}</span>
-                    </Link>
-                  );
-                })}
+                {countryMatches.map((c) => (
+                  <Link
+                    key={c.code}
+                    to="/tools/country-information"
+                    onClick={onClose}
+                    className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#BAE6FD] dark:border-[#1E4A6B] hover:border-[#0284C7] dark:hover:border-[#67E8F9] text-sm transition-colors"
+                  >
+                    <Globe className="w-4 h-4 text-[#0284C7] dark:text-[#67E8F9] shrink-0" />
+                    <span className="font-semibold text-[#102A43] dark:text-white">
+                      {c.flag} {c.name}
+                    </span>
+                    <span className="text-xs text-[#627D98] dark:text-[#9FC6E0] ml-auto font-num">{c.currencyCode}</span>
+                  </Link>
+                ))}
               </div>
             </div>
           )}

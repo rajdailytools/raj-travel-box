@@ -1,848 +1,908 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rajtravelbox.online/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/all-tools</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/all-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/countries</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/guides/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/destinations</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/destinations</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/travel-guides</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/about</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/about/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/contact</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/about-founder/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/privacy-policy</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/contact/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/privacy-policy</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/terms-and-conditions</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/terms-and-conditions</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/disclaimer</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/disclaimer</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/flight-air-travel</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/flight-air-travel</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/hotel-accommodation</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/hotel-accommodation</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/trip-planning</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/trip-planning</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/travel-budget-cost</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/travel-budget-cost</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/currency-conversion</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/currency-conversion</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/distance-route</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/distance-route</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/fuel-transport</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/fuel-transport</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/packing-checklist</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/packing-checklist</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/travel-itinerary</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/travel-itinerary</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/holiday-vacation</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/holiday-vacation</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/international-travel</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/international-travel</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/visa-document-planning</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/visa-document-planning</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/group-travel</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/group-travel</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/road-trip</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/road-trip</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/categories/travel-time-date</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/categories/travel-time-date</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/country/india/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rajtravelbox.online/guides/complete-international-travel-planning-guide</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/country/usa/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rajtravelbox.online/guides/how-to-create-a-travel-itinerary</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/country/uk/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rajtravelbox.online/guides/how-to-calculate-your-trip-budget</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/country/canada/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rajtravelbox.online/guides/how-to-plan-a-budget-friendly-international-trip</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/country/australia/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rajtravelbox.online/guides/how-to-calculate-road-trip-fuel-costs</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/country/germany/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rajtravelbox.online/guides/how-to-prepare-for-your-first-international-trip</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/country/france/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rajtravelbox.online/guides/understanding-currency-exchange-rates</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/country/uae/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rajtravelbox.online/guides/how-to-manage-foreign-travel-expenses</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/country/singapore/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rajtravelbox.online/guides/how-to-choose-travel-insurance</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/country/japan/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rajtravelbox.online/guides/international-travel-documents-checklist</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-budget-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/guides/how-to-plan-airport-transfers</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/guides/how-to-pack-for-international-travel</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/guides/carry-on-vs-checked-baggage-explained</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/guides/how-to-plan-a-family-vacation</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/guides/how-to-plan-a-group-trip</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/guides/how-to-organize-a-multi-city-trip</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/guides/how-to-compare-travel-transportation-costs</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/guides/how-to-build-a-daily-travel-budget</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/guides/understanding-travel-seasons-and-weather</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/guides/how-to-prepare-a-complete-travel-checklist</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/travel-budget-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/trip-cost-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/trip-cost-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/daily-travel-expense-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/daily-travel-expense-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/group-travel-cost-splitter</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/fuel-cost-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/road-trip-cost-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/flight-duration-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/travel-date-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/vacation-days-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/hotel-cost-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/travel-insurance-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/per-person-trip-cost</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/travel-savings-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/trip-distance-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/travel-tip-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/currency-converter</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/group-travel-cost-splitter</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/multi-currency-converter</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/fuel-cost-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/exchange-rate-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/road-trip-cost-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/foreign-travel-budget</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/flight-duration-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/currency-exchange-fee</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/travel-date-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-tax-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/vacation-days-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/international-spending-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/hotel-cost-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/currency-comparison</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/travel-insurance-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-budget-splitter</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/per-person-trip-cost</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/exchange-rate-history</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/flight-time-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/flight-distance-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/travel-savings-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/airport-code-finder</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/trip-distance-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/airport-information</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/travel-tip-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/flight-layover-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/flight-time-zone-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/flight-baggage-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/flight-connection-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/flight-carbon-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/flight-date-difference</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/road-trip-planner</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/mileage-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/fuel-consumption-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/fuel-cost-per-km</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/driving-time-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/distance-between-cities</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/route-cost-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/ev-trip-range-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/parking-cost-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/road-trip-checklist</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/packing-list-generator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/currency-converter</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/luggage-weight-converter</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/multi-currency-converter</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/baggage-weight-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/exchange-rate-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/suitcase-size-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/foreign-travel-budget</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-essentials-checklist</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/currency-exchange-fee</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/family-packing-list</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/travel-tax-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/business-packing-list</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/international-spending-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-clothing-planner</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/currency-comparison</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/luggage-volume-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/travel-budget-splitter</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/trip-packing-planner</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/world-clock</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/exchange-rate-history</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/time-zone-converter</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/flight-time-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/meeting-time-planner</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/flight-distance-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/jet-lag-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/airport-code-finder</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/country-time-finder</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/airport-information</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/utc-converter</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/flight-layover-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/date-difference-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/flight-time-zone-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/international-date-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/flight-baggage-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/sunrise-sunset-finder</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/flight-connection-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/daylight-hours-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/flight-carbon-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/country-information</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/flight-date-difference</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/road-trip-planner</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/mileage-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/fuel-consumption-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/fuel-cost-per-km</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/driving-time-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/distance-between-cities</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/route-cost-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/ev-trip-range-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/parking-cost-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/road-trip-checklist</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/packing-list-generator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/country-comparison</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/luggage-weight-converter</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/country-calling-code</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/baggage-weight-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/country-capital-finder</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/suitcase-size-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/country-flag-explorer</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/travel-essentials-checklist</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/country-currency-finder</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/family-packing-list</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/country-language-finder</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/business-packing-list</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/country-continent-finder</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/travel-clothing-planner</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/destination-comparison</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/luggage-volume-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/destination-finder</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/trip-packing-planner</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/passport-expiry-checker</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/world-clock</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/passport-validity-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/visa-information-finder</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/travel-document-checklist</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/passport-photo-size-guide</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/travel-consent-checklist</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/visa-stay-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/document-expiry-reminder</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/travel-requirements</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/travel-itinerary-generator</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/destination-weather</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/time-zone-converter</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-weather-comparison</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/meeting-time-planner</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/best-travel-season</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/jet-lag-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-temperature-converter</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/country-time-finder</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/rain-probability-checker</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/utc-converter</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-uv-index</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/date-difference-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/trip-carbon-footprint</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/international-date-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-water-footprint</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/sunrise-sunset-finder</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/outdoor-weather-checker</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/daylight-hours-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/destination-climate-explorer</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rajtravelbox.online/tools/itinerary-planner</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/country-information</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-checklist-generator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/country-comparison</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-notes-organizer</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/country-calling-code</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/group-trip-planner</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/country-capital-finder</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/trip-countdown-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/country-flag-explorer</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/country-currency-finder</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/country-language-finder</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/country-continent-finder</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/destination-comparison</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/destination-finder</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/passport-expiry-checker</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/hotel-price-per-night-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/passport-validity-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/room-sharing-cost-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/visa-information-finder</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/hotel-stay-budget-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/travel-document-checklist</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/public-transport-budget-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/passport-photo-size-guide</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rajtravelbox.online/tools/travel-expense-tracker</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://www.rajtravelbox.online/tools/travel-consent-checklist</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/visa-stay-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/document-expiry-reminder</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/travel-requirements</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/travel-itinerary-generator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/destination-weather</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/travel-weather-comparison</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/best-travel-season</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/travel-temperature-converter</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/rain-probability-checker</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/travel-uv-index</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/trip-carbon-footprint</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/travel-water-footprint</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/outdoor-weather-checker</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/destination-climate-explorer</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/itinerary-planner</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/travel-checklist-generator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/travel-notes-organizer</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/group-trip-planner</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/trip-countdown-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/hotel-price-per-night-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/room-sharing-cost-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/hotel-stay-budget-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/public-transport-budget-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.rajtravelbox.online/tools/travel-expense-tracker</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>

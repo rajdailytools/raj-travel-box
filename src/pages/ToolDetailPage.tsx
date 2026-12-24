@@ -4,6 +4,7 @@ import { ChevronRight, Heart } from 'lucide-react';
 import { getCategoryById } from '../data/categories';
 import { getRelatedTools, getToolBySlug } from '../data/toolsRegistry';
 import { getToolTone } from '../data/displayCategories';
+import { getGuidesForTool } from '../data/guidesData';
 import { ToolIcon } from '../components/ToolIcon';
 import { CircularToolCard } from '../components/CircularCards';
 import { ToolWorkspaceRouter } from '../tools/ToolWorkspaceRouter';
@@ -33,6 +34,7 @@ export function ToolDetailPage() {
 
   const category = tool ? getCategoryById(tool.category) : null;
   const related = useMemo(() => (tool ? getRelatedTools(tool, 5) : []), [tool]);
+  const relatedGuides = useMemo(() => (tool ? getGuidesForTool(tool.slug, 3) : []), [tool]);
   const saved = tool ? isSaved(tool.slug) : false;
   const tone = tool ? getToolTone(tool) : 'blue';
 
@@ -46,17 +48,17 @@ export function ToolDetailPage() {
         applicationCategory: 'TravelApplication',
         operatingSystem: 'Web',
         description: tool.intro,
-        url: `https://rajtravelbox.online/tools/${tool.slug}`,
+        url: `https://www.rajtravelbox.online/tools/${tool.slug}`,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       },
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajtravelbox.online/' },
-          { '@type': 'ListItem', position: 2, name: 'All Tools', item: 'https://rajtravelbox.online/all-tools' },
-          { '@type': 'ListItem', position: 3, name: category.name, item: `https://rajtravelbox.online/all-tools?category=${category.id}` },
-          { '@type': 'ListItem', position: 4, name: tool.name, item: `https://rajtravelbox.online/tools/${tool.slug}` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.rajtravelbox.online/' },
+          { '@type': 'ListItem', position: 2, name: 'All Tools', item: 'https://www.rajtravelbox.online/all-tools' },
+          { '@type': 'ListItem', position: 3, name: category.name, item: `https://www.rajtravelbox.online/all-tools?category=${category.id}` },
+          { '@type': 'ListItem', position: 4, name: tool.name, item: `https://www.rajtravelbox.online/tools/${tool.slug}` },
         ],
       },
     ];
@@ -212,6 +214,31 @@ export function ToolDetailPage() {
               ))}
             </div>
           </section>
+
+          {/* Related Educational Guides */}
+          {relatedGuides.length > 0 && (
+            <section className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl font-extrabold text-[#102A43] dark:text-white">Related Travel Guides</h2>
+                <Link to="/guides/" className="text-xs font-extrabold text-[#EA580C] dark:text-[#FDBA74] hover:underline">
+                  All 20 Guides →
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {relatedGuides.map((rg) => (
+                  <Link
+                    key={rg.slug}
+                    to={`/guides/${rg.slug}`}
+                    className="rounded-2xl border border-[#BAE6FD] dark:border-[#1B4263] bg-white dark:bg-[#0F2940] p-4 hover:border-[#EA580C] transition-colors space-y-1.5"
+                  >
+                    <p className="text-xs font-semibold text-[#EA580C] dark:text-[#FDBA74]">{rg.group}</p>
+                    <h3 className="text-sm font-bold text-[#102A43] dark:text-white leading-snug">{rg.title}</h3>
+                    <p className="text-xs text-[#64748B] dark:text-[#9FC5E0]">{rg.readMinutes} min read</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Optional Labeled Sponsored Partner Link */}
           <AdsterraSmartlink />

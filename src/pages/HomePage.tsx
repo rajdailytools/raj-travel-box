@@ -20,10 +20,11 @@ import {
   getToolType,
   QUICK_CATEGORY_PILLS,
 } from '../data/displayCategories';
-import { COUNTRIES_DATA } from '../data/countriesData';
+import { EDUCATIONAL_GUIDES } from '../data/guidesData';
 import { HeroScene } from '../components/HeroScene';
 import { CircularCategoryCarousel } from '../components/CircularCategoryCarousel';
 import { CircularToolCard } from '../components/CircularCards';
+import { NetworkSection } from '../components/NetworkSection';
 import { ToolIcon } from '../components/ToolIcon';
 import {
   AdsterraBanner300x250,
@@ -43,8 +44,8 @@ const HOME_FAQS = [
     a: 'Yes where supported: live exchange rates come from the Frankfurter API (European Central Bank daily reference rates), and live weather/solar data come from Open-Meteo. All budget, fuel, hotel, and date calculators compute instantly from your own inputs with zero invented prices.',
   },
   {
-    q: 'How do Saved Tools and Remember Country work?',
-    a: 'Both features store your preferences strictly in your browser localStorage. Saving a tool pins it to the Saved page, and remembering a country highlights your preferred format without ever forcing a redirect.',
+    q: 'How does Saved Tools work?',
+    a: 'Saving a tool stores your pinned list strictly in your browser localStorage so you can jump back to your favorite calculators and planners anytime without creating an account.',
   },
   {
     q: 'Does RajTravelBox provide official visa approvals or live booking availability?',
@@ -52,7 +53,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Who operates RajTravelBox?',
-    a: 'RajTravelBox (https://rajtravelbox.online) is founded by Raj Singh Sengar as part of the RajToolBox Network.',
+    a: 'RajTravelBox (https://www.rajtravelbox.online/) is founded by Raj Singh Sengar (B.Sc. Physics) as part of the RajToolBox Network (https://www.rajtoolbox.com/).',
   },
 ];
 
@@ -60,9 +61,9 @@ type SortOption = 'relevant' | 'recent' | 'alpha';
 
 export function HomePage() {
   useSeo({
-    title: 'RajTravelBox – Smart Travel Tools Platform',
+    title: 'RajTravelBox – Plan Better. Travel Smarter.',
     description:
-      'Plan, calculate and manage your travel with 105 useful travel tools, calculators, currency converters, country guides, and planners — all in one place.',
+      'Plan better and travel smarter with 105 useful travel tools, calculators, live currency & weather utilities, and 20 travel guides on RajTravelBox.',
     canonicalPath: '/',
   });
 
@@ -348,44 +349,49 @@ export function HomePage() {
         <AdsterraMobileBanner320x50 />
       </div>
 
-      {/* 5. EXPLORE TRAVEL TOOLS BY COUNTRY (10 flag cards linking to /country/<slug>/) */}
-      <section aria-label="Explore Travel Tools by Country" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      {/* 5. EDUCATIONAL TRAVEL GUIDES PREVIEW (Replaces standalone Country browsing section) */}
+      <section aria-label="Travel Planning Guides" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#06B6D4] to-[#0284C7] text-white flex items-center justify-center shadow-sm shrink-0">
-              <Globe className="w-5 h-5" />
-            </div>
+          <div className="min-w-0">
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] dark:text-white truncate">
-              Explore Travel Tools by Country
+              Travel Planning Guides
             </h2>
+            <p className="text-xs sm:text-sm text-[#486581] dark:text-[#9FC5E0] mt-0.5">
+              Practical articles paired directly with RajTravelBox calculators and checklists.
+            </p>
           </div>
 
           <Link
-            to="/countries"
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white dark:bg-[#0F2940] border border-[#BAE6FD] dark:border-[#1B4263] hover:border-[#0284C7] text-[#0369A1] dark:text-[#67E8F9] text-xs font-extrabold shadow-sm transition-colors whitespace-nowrap shrink-0"
+            to="/guides/"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white dark:bg-[#0F2940] border border-[#BAE6FD] dark:border-[#1B4263] hover:border-[#EA580C] text-[#0369A1] dark:text-[#67E8F9] text-xs font-extrabold shadow-sm transition-colors whitespace-nowrap shrink-0"
           >
-            View All <ArrowRight className="w-3.5 h-3.5" />
+            All 20 Guides <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5 sm:gap-3">
-          {FEATURED_COUNTRIES.map((fc) => {
-            const profile = COUNTRIES_DATA.find((c) => c.code === fc.iso2);
-            return (
-              <Link
-                key={fc.slug}
-                to={`/country/${fc.slug}/`}
-                className="group rounded-2xl bg-white dark:bg-[#0F2940] border-2 border-[#BAE6FD] dark:border-[#1B4263] hover:border-[#0284C7] dark:hover:border-[#67E8F9] p-3 flex flex-col items-center justify-center text-center gap-1 shadow-[0_6px_14px_-8px_rgba(2,132,199,0.3)] hover:-translate-y-1 transition-all"
-              >
-                <span className="text-3xl leading-none transition-transform group-hover:scale-110" role="img" aria-label={`${fc.label} flag`}>
-                  {profile?.flag ?? '🌐'}
-                </span>
-                <span className="text-xs font-extrabold text-[#102A43] dark:text-white truncate max-w-full">
-                  {fc.label}
-                </span>
-              </Link>
-            );
-          })}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {EDUCATIONAL_GUIDES.slice(0, 4).map((guide) => (
+            <Link
+              key={guide.slug}
+              to={`/guides/${guide.slug}`}
+              className="group flex flex-col rounded-2xl bg-white dark:bg-[#0F2940] border border-[#BAE6FD] dark:border-[#1B4263] hover:border-[#EA580C] p-5 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all"
+            >
+              <div className="text-xs text-[#64748B] dark:text-[#9FC5E0]">
+                <span className="font-semibold text-[#EA580C] dark:text-[#FDBA74]">{guide.group}</span>
+                <span aria-hidden="true"> · </span>
+                <span>{guide.readMinutes} min</span>
+              </div>
+              <h3 className="text-sm sm:text-base font-bold text-[#102A43] dark:text-white group-hover:text-[#0284C7] dark:group-hover:text-[#67E8F9] mt-2 leading-snug">
+                {guide.title}
+              </h3>
+              <p className="text-xs text-[#486581] dark:text-[#B8D8EE] leading-relaxed mt-2 line-clamp-2 flex-1">
+                {guide.excerpt}
+              </p>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] dark:text-[#67E8F9] mt-3">
+                Read guide <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -503,6 +509,11 @@ export function HomePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <AdsterraNativeBanner />
         <AdsterraSmartlink />
+      </div>
+
+      {/* 8b. EXPLORE THE RAJTOOLBOX NETWORK (All 26 Websites) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+        <NetworkSection compact />
       </div>
 
       {/* 9. FREQUENTLY ASKED QUESTIONS ACCORDION */}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { BottomNav } from './components/BottomNav';
@@ -10,10 +10,10 @@ import { CategoriesPage } from './pages/CategoriesPage';
 import { CategoryDetailPage } from './pages/CategoryDetailPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
 import { DestinationsPage } from './pages/DestinationsPage';
-import { CountriesPage } from './pages/CountriesPage';
-import { CountryDetailPage } from './pages/CountryDetailPage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
-import { TravelGuidesPage } from './pages/TravelGuidesPage';
+import { GuidesPage } from './pages/GuidesPage';
+import { GuideArticlePage } from './pages/GuideArticlePage';
+import { AboutFounderPage } from './pages/AboutFounderPage';
 import {
   AboutPage,
   ContactPage,
@@ -59,12 +59,13 @@ function AppShell() {
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/categories/:slug" element={<CategoryDetailPage />} />
           <Route path="/tools/:slug" element={<ToolDetailPage />} />
-          <Route path="/countries" element={<CountriesPage />} />
-          <Route path="/country/:slug" element={<CountryDetailPage />} />
+          <Route path="/guides" element={<GuidesPage />} />
+          <Route path="/guides/:slug" element={<GuideArticlePage />} />
+          <Route path="/travel-guides" element={<Navigate to="/guides/" replace />} />
           <Route path="/saved" element={<SavedToolsPage />} />
           <Route path="/destinations" element={<DestinationsPage />} />
-          <Route path="/travel-guides" element={<TravelGuidesPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/about-founder" element={<AboutFounderPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-and-conditions" element={<TermsPage />} />

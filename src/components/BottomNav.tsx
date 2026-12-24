@@ -1,13 +1,13 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Bookmark, Globe, Home, LayoutGrid, Wrench } from 'lucide-react';
+import { Bookmark, BookOpen, Home, LayoutGrid, Wrench } from 'lucide-react';
 import { useSavedTools } from '../hooks/useSavedTools';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home', icon: Home, match: (p: string) => p === '/' },
   { to: '/all-tools', label: 'Tools', icon: Wrench, match: (p: string) => p.startsWith('/all-tools') || p.startsWith('/tools/') },
   { to: '/categories', label: 'Categories', icon: LayoutGrid, match: (p: string) => p.startsWith('/categories') },
-  { to: '/countries', label: 'Countries', icon: Globe, match: (p: string) => p.startsWith('/countries') || p.startsWith('/country/') },
+  { to: '/guides/', label: 'Guides', icon: BookOpen, match: (p: string) => p.startsWith('/guides') || p.startsWith('/travel-guides') },
   { to: '/saved', label: 'Saved', icon: Bookmark, match: (p: string) => p.startsWith('/saved') },
 ];
 
